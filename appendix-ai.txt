@@ -1,0 +1,13 @@
+I used Generative AI (ChatGPT) for research and idea generation as permitted under Level 2 of the KBS Generative AI Traffic Lights policy.
+
+Prompt 1: "Generate a JSON structure for car data including make, model, year, price, and specifications for a car dealership website."
+Response: [JSON structure similar to what was provided]
+How used: Used as a template to structure my vehicle data file (data/cars.json).
+
+Prompt 2: "Provide example JavaScript functions for a wishlist system using localStorage."
+Response: [Code for getWishlist, saveToWishlist functions]
+How used: Referenced to understand the logic and pattern for implementing my wishlist feature.
+
+Prompt 3: "Suggest a color scheme for a luxury car dealership website."
+Response: Suggested dark blue, silver, and accent colors for a premium look.
+How used: Inspired the color choices in my custom CSS styling.

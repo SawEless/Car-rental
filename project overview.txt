@@ -1,0 +1,85 @@
+# AutoElite Motors - Website Project
+
+## Project Overview
+This is a multi-page responsive website for a premium car dealership, developed for TECH4200 Assessment 2. The project demonstrates advanced skills in HTML5, CSS3, JavaScript, and Bootstrap 5.
+
+## Features Implemented
+- Responsive design with Bootstrap 5
+- Dark/Light mode toggle with localStorage persistence
+- Dynamic vehicle loading from JSON data
+- Advanced filtering and search functionality
+- Wishlist system with localStorage
+- Vehicle comparison tool (up to 3 vehicles)
+- Contact form with validation
+- Interactive image carousel
+- Toast notifications system
+- Accessibility features
+
+## Pages
+1. index.html - Homepage with hero carousel and featured vehicles
+2. vehicles.html - Complete vehicle inventory with filtering
+3. services.html - Services offered with interactive cards
+4. blog.html - Blog/News section
+5. contact.html - Contact form and information
+6. wishlist.html - Saved vehicles page
+7. compare.html - Vehicle comparison tool
+
+## How to Run
+1. Extract all files to a local folder
+2. Open `index.html` in a web browser
+3. For full functionality, serve through a local server (e.g., Live Server in VSCode)
+
+## Browser Support
+- Chrome (recommended)
+- Firefox
+- Safari
+- Edge
+
+## Technologies Used
+- HTML5
+- CSS3 with Bootstrap 5.3
+- Vanilla JavaScript (ES6+)
+- jQuery 3.7.1
+- Bootstrap Icons
+- Google Fonts (Poppins)
+
+## File Structure
+AutoElite_Motors/
+├── index.html          # Homepage
+├── vehicles.html       # Vehicle inventory
+├── services.html       # Services page
+├── blog.html          # Blog page
+├── contact.html       # Contact page
+├── wishlist.html      # Wishlist page
+├── compare.html       # Comparison page
+├── css/
+│   └── style.css      # Custom styles
+├── js/
+│   └── main.js        # Main JavaScript functionality
+├── data/
+│   └── cars.json      # Vehicle data
+├── assets/
+│   └── images/        # Image assets
+├── appendix-ai.txt    # AI usage documentation
+└── README.txt         # This file
+
+## Developer Notes
+- All JavaScript is written in ES6+ with modern practices
+- CSS uses Bootstrap 5 with custom variables and dark theme support
+- The site is fully responsive across mobile, tablet, and desktop
+- localStorage is used for user preferences and data persistence
+- Form validation includes proper error messaging
+- Accessibility features include ARIA labels and keyboard navigation
+
+## Browser Compatibility
+Tested on:
+- Chrome 115+
+- Firefox 115+
+- Safari 16+
+- Edge 115+
+
+## Known Issues
+- None - all features tested and functional
+
+## Contact
+For questions about this project, please refer to the assignment submission guidelines.
