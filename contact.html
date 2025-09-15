@@ -8,16 +8,13 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/style.css">
-<script src="js/animations.js" defer></script>
+    <script src="js/animations.js" defer></script>
 </head>
 <body>
-    <!-- Navigation -->
+    <!-- Navbar -->
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
         <div class="container">
-            <a class="navbar-brand" href="index.html">
-                <i class="bi bi-lightning-charge-fill me-2"></i><strong>AutoElite</strong> Motors
-            </a>
+            <a class="navbar-brand" href="index.html"><i class="bi bi-lightning-charge-fill me-2"></i><strong>AutoElite</strong> Motors</a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
             </button>
@@ -35,65 +32,30 @@
         </div>
     </nav>
 
-    <!-- Page Header -->
-    <header class="page-header py-5 mt-5 bg-primary text-white">
-        <div class="container">
-            <div class="row">
-                <div class="col-12 text-center">
-                    <h1>Get In Touch</h1>
-                    <p class="lead">We're here to help you find your perfect vehicle</p>
-                </div>
-            </div>
-        </div>
+    <!-- Header -->
+    <header class="page-header py-5 mt-5 bg-primary text-white text-center">
+        <h1>Get In Touch</h1>
+        <p class="lead">We're here to help you find your perfect vehicle</p>
     </header>
 
-    <!-- Contact Content -->
+    <!-- Contact Section -->
     <section class="py-5">
         <div class="container">
             <div class="row">
-                <!-- Contact Information -->
+                <!-- Contact Info -->
                 <div class="col-lg-4 mb-4">
                     <div class="card h-100">
                         <div class="card-body">
                             <h3 class="card-title mb-4">Contact Information</h3>
-                            <div class="contact-item mb-3">
-                                <i class="bi bi-geo-alt-fill text-primary me-2"></i>
-                                <div>
-                                    <strong>Address</strong>
-                                    <p>123 Luxury Lane<br>Melbourne VIC 3000</p>
-                                </div>
-                            </div>
-                            <div class="contact-item mb-3">
-                                <i class="bi bi-telephone-fill text-primary me-2"></i>
-                                <div>
-                                    <strong>Phone</strong>
-                                    <p>(03) 1234 5678</p>
-                                </div>
-                            </div>
-                            <div class="contact-item mb-3">
-                                <i class="bi bi-envelope-fill text-primary me-2"></i>
-                                <div>
-                                    <strong>Email</strong>
-                                    <p>info@autoelite.com</p>
-                                </div>
-                            </div>
-                            <div class="contact-item mb-3">
-                                <i class="bi bi-clock-fill text-primary me-2"></i>
-                                <div>
-                                    <strong>Business Hours</strong>
-                                    <p>Monday - Friday: 9:00 AM - 6:00 PM<br>
-                                       Saturday: 10:00 AM - 4:00 PM<br>
-                                       Sunday: Closed</p>
-                                </div>
-                            </div>
-                            <div class="social-links mt-4">
-                                <h6>Follow Us</h6>
-                                <div class="d-flex gap-3">
-                                    <a href="#" class="text-primary"><i class="bi bi-facebook fs-4"></i></a>
-                                    <a href="#" class="text-primary"><i class="bi bi-twitter fs-4"></i></a>
-                                    <a href="#" class="text-primary"><i class="bi bi-instagram fs-4"></i></a>
-                                    <a href="#" class="text-primary"><i class="bi bi-linkedin fs-4"></i></a>
-                                </div>
+                            <p><i class="bi bi-geo-alt-fill text-primary me-2"></i>Burwood Australia Sydney</p>
+                            <p><i class="bi bi-telephone-fill text-primary me-2"></i>+61 450 792 829</p>
+                            <p><i class="bi bi-envelope-fill text-primary me-2"></i>shaileshbhattarai200@gmail.com</p>
+                            <p><i class="bi bi-clock-fill text-primary me-2"></i>Mon-Fri: 9am-6pm, Sat: 10am-4pm, Sun: Closed</p>
+                            <div class="social-links mt-3 d-flex gap-3">
+                                <a href="#" class="text-primary"><i class="bi bi-facebook fs-4"></i></a>
+                                <a href="#" class="text-primary"><i class="bi bi-twitter fs-4"></i></a>
+                                <a href="#" class="text-primary"><i class="bi bi-instagram fs-4"></i></a>
+                                <a href="#" class="text-primary"><i class="bi bi-linkedin fs-4"></i></a>
                             </div>
                         </div>
                     </div>
@@ -108,29 +70,29 @@
                                 <div class="row">
                                     <div class="col-md-6 mb-3">
                                         <label for="name" class="form-label">Full Name *</label>
-                                        <input type="text" class="form-control" id="name" name="name" required>
-                                        <div class="invalid-feedback" id="nameError">Please provide your name.</div>
+                                        <input type="text" class="form-control" id="name" required>
+                                        <div class="invalid-feedback">Please provide your name.</div>
                                     </div>
                                     <div class="col-md-6 mb-3">
-                                        <label for="email" class="form-label">Email Address *</label>
-                                        <input type="email" class="form-control" id="email" name="email" required>
-                                        <div class="invalid-feedback" id="emailError">Please provide a valid email.</div>
+                                        <label for="email" class="form-label">Email *</label>
+                                        <input type="email" class="form-control" id="email" required>
+                                        <div class="invalid-feedback">Please provide a valid email.</div>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-6 mb-3">
-                                        <label for="phone" class="form-label">Phone Number</label>
-                                        <input type="tel" class="form-control" id="phone" name="phone">
+                                        <label for="phone" class="form-label">Phone</label>
+                                        <input type="tel" class="form-control" id="phone">
                                     </div>
                                     <div class="col-md-6 mb-3">
                                         <label for="subject" class="form-label">Subject *</label>
-                                        <select class="form-select" id="subject" name="subject" required>
+                                        <select class="form-select" id="subject" required>
                                             <option value="">Select a subject</option>
                                             <option value="general">General Inquiry</option>
-                                            <option value="test-drive">Test Drive Request</option>
-                                            <option value="finance">Financing Information</option>
-                                            <option value="service">Service Appointment</option>
-                                            <option value="trade-in">Trade-In Evaluation</option>
+                                            <option value="test-drive">Test Drive</option>
+                                            <option value="finance">Financing</option>
+                                            <option value="service">Service</option>
+                                            <option value="trade-in">Trade-In</option>
                                             <option value="other">Other</option>
                                         </select>
                                         <div class="invalid-feedback">Please select a subject.</div>
@@ -138,23 +100,17 @@
                                 </div>
                                 <div class="mb-3">
                                     <label for="message" class="form-label">Message *</label>
-                                    <textarea class="form-control" id="message" name="message" rows="5" required></textarea>
+                                    <textarea class="form-control" id="message" rows="5" required></textarea>
                                     <div class="invalid-feedback">Please enter your message.</div>
                                 </div>
                                 <div class="mb-3 form-check">
-                                    <input type="checkbox" class="form-check-input" id="newsletter" name="newsletter">
+                                    <input type="checkbox" class="form-check-input" id="newsletter">
                                     <label class="form-check-label" for="newsletter">Subscribe to our newsletter</label>
                                 </div>
                                 <div class="d-flex gap-2">
-                                    <button type="submit" class="btn btn-primary">
-                                        <i class="bi bi-send me-2"></i>Send Message
-                                    </button>
-                                    <button type="button" id="saveDraft" class="btn btn-outline-secondary">
-                                        <i class="bi bi-save me-2"></i>Save Draft
-                                    </button>
-                                    <button type="button" id="loadDraft" class="btn btn-outline-info">
-                                        <i class="bi bi-folder me-2"></i>Load Draft
-                                    </button>
+                                    <button type="submit" class="btn btn-primary"><i class="bi bi-send me-2"></i>Send</button>
+                                    <button type="button" id="saveDraft" class="btn btn-outline-secondary"><i class="bi bi-save me-2"></i>Save Draft</button>
+                                    <button type="button" id="loadDraft" class="btn btn-outline-info"><i class="bi bi-folder me-2"></i>Load Draft</button>
                                 </div>
                             </form>
                         </div>
@@ -164,78 +120,37 @@
         </div>
     </section>
 
-    <!-- Map Section -->
-    <section class="py-5 bg-light">
+    <!-- Deal Countdown / Limited Offers Section -->
+    <section class="py-5 text-center bg-primary text-white">
         <div class="container">
-            <div class="row">
-                <div class="col-12 text-center mb-4">
-                    <h2>Visit Our Showroom</h2>
-                    <p class="lead">Come see our premium selection in person</p>
-                </div>
+            <h2 class="mb-3">Limited Time Offer!</h2>
+            <p class="lead mb-4">Get 0% financing on selected vehicles. Hurry, offer ends soon!</p>
+            <div id="countdown" class="d-flex justify-content-center gap-4 fs-3 fw-bold mb-4 flex-wrap">
+                <div><span id="days">00</span><br>Days</div>
+                <div><span id="hours">00</span><br>Hours</div>
+                <div><span id="minutes">00</span><br>Minutes</div>
+                <div><span id="seconds">00</span><br>Seconds</div>
             </div>
-            <div class="row">
-                <div class="col-12">
-                    <div class="card">
-                        <div class="card-body p-0">
-                            <!-- Placeholder for map - in a real project, you would embed Google Maps -->
-                            <div class="map-placeholder bg-secondary text-white d-flex align-items-center justify-content-center" style="height: 400px;">
-                                <div class="text-center">
-                                    <i class="bi bi-map fs-1 d-block mb-3"></i>
-                                    <h4>Interactive Map</h4>
-                                    <p>Google Maps would be embedded here</p>
-                                    <p class="small">Sydney, Australia</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <a href="vehicles.html" class="btn btn-light btn-lg">View Vehicles</a>
         </div>
     </section>
 
     <!-- Footer -->
-    <footer class="bg-dark text-light py-4">
-        <div class="container">
-            <div class="row">
-                <div class="col-md-4">
-                    <h5>AutoElite Motors</h5>
-                    <p>Your trusted partner for premium vehicles since 2001.</p>
-                </div>
-                <div class="col-md-4">
-                    <h5>Quick Links</h5>
-                    <ul class="list-unstyled">
-                        <li><a href="vehicles.html" class="text-light">Vehicles</a></li>
-                        <li><a href="services.html" class="text-light">Services</a></li>
-                        <li><a href="contact.html" class="text-light">Contact Us</a></li>
-                    </ul>
-                </div>
-                <div class="col-md-4">
-                    <h5>Contact</h5>
-                    <p><i class="bi bi-geo-alt"></i> Sydney, Australia</p>
-                    <p><i class="bi bi-phone"></i> +61 450 792 829</p>
-                </div>
-            </div>
-            <hr>
-            <p class="text-center mb-0">Drive in style.</p>
-        </div>
+    <footer class="bg-dark text-light py-4 text-center">
+        &copy; 2025 AutoElite Motors. Drive in style.
     </footer>
 
     <!-- Success Modal -->
     <div class="modal fade" id="successModal" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog">
+        <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title">Message Sent Successfully!</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <h5 class="modal-title">Message Sent!</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                 </div>
-                <div class="modal-body">
-                    <div class="text-center">
-                        <i class="bi bi-check-circle-fill text-success fs-1 mb-3"></i>
-                        <p>Thank you for your message. We'll get back to you within 24 hours.</p>
-                    </div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Continue Browsing</button>
+                <div class="modal-body text-center">
+                    <i class="bi bi-check-circle-fill text-success fs-1 mb-2"></i>
+                    <p>Thank you for your message. We'll respond within 24 hours.</p>
                 </div>
             </div>
         </div>
@@ -245,90 +160,26 @@
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <script src="js/main.js"></script>
+
     <script>
-        $(document).ready(function() {
+        // Contact form draft & validation
+        $(function() {
             updateWishlistCount();
-            
-            // Load saved draft
-            loadFormDraft();
-            
-            // Save draft functionality
-            $('#saveDraft').on('click', function() {
-                saveFormDraft();
-                showToast('Draft saved successfully!', 'success');
-            });
-            
-            // Load draft functionality
-            $('#loadDraft').on('click', function() {
-                loadFormDraft();
-                showToast('Draft loaded successfully!', 'info');
-            });
-            
-            // Form validation and submission
-            $('#contactForm').on('submit', function(e) {
-                e.preventDefault();
-                
-                if (validateContactForm()) {
-                    // Simulate successful submission
-                    $('#successModal').modal('show');
-                    $(this)[0].reset();
-                    localStorage.removeItem('contactFormDraft');
-                }
-            });
-            
-            // Auto-save draft on input change
-            $('#contactForm input, #contactForm select, #contactForm textarea').on('input', function() {
-                saveFormDraft();
-            });
-            
-            function validateContactForm() {
-                let isValid = true;
-                const form = $('#contactForm')[0];
-                
-                // Reset validation
-                $('.form-control, .form-select').removeClass('is-invalid');
-                
-                // Validate name
-                if (!form.name.value.trim()) {
-                    $('#name').addClass('is-invalid');
-                    isValid = false;
-                }
-                
-                // Validate email
-                const emailRegex = /\S+@\S+\.\S+/;
-                if (!form.email.value.trim() || !emailRegex.test(form.email.value)) {
-                    $('#email').addClass('is-invalid');
-                    isValid = false;
-                }
-                
-                // Validate subject
-                if (!form.subject.value) {
-                    $('#subject').addClass('is-invalid');
-                    isValid = false;
-                }
-                
-                // Validate message
-                if (!form.message.value.trim()) {
-                    $('#message').addClass('is-invalid');
-                    isValid = false;
-                }
-                
-                return isValid;
-            }
-            
-            function saveFormDraft() {
-                const formData = {
+
+            const form = $('#contactForm');
+
+            function saveDraft() {
+                localStorage.setItem('contactFormDraft', JSON.stringify({
                     name: $('#name').val(),
                     email: $('#email').val(),
                     phone: $('#phone').val(),
                     subject: $('#subject').val(),
                     message: $('#message').val(),
                     newsletter: $('#newsletter').is(':checked')
-                };
-                localStorage.setItem('contactFormDraft', JSON.stringify(formData));
+                }));
             }
-            
-            function loadFormDraft() {
+
+            function loadDraft() {
                 const draft = JSON.parse(localStorage.getItem('contactFormDraft') || '{}');
                 $('#name').val(draft.name || '');
                 $('#email').val(draft.email || '');
@@ -337,7 +188,70 @@
                 $('#message').val(draft.message || '');
                 $('#newsletter').prop('checked', draft.newsletter || false);
             }
+
+            $('#saveDraft').click(() => { saveDraft(); showToast('Draft saved!', 'success'); });
+            $('#loadDraft').click(() => { loadDraft(); showToast('Draft loaded!', 'info'); });
+
+            form.on('submit', function(e) {
+                e.preventDefault();
+                form.find('.is-invalid').removeClass('is-invalid');
+
+                let valid = true;
+                if(!$('#name').val().trim()){ $('#name').addClass('is-invalid'); valid=false; }
+                if(!/\S+@\S+\.\S+/.test($('#email').val())){ $('#email').addClass('is-invalid'); valid=false; }
+                if(!$('#subject').val()){ $('#subject').addClass('is-invalid'); valid=false; }
+                if(!$('#message').val().trim()){ $('#message').addClass('is-invalid'); valid=false; }
+
+                if(valid){
+                    $('#successModal').modal('show');
+                    form[0].reset();
+                    localStorage.removeItem('contactFormDraft');
+                }
+            });
+
+            form.find('input, select, textarea').on('input', saveDraft);
+            loadDraft();
         });
+
+        // Countdown Timer
+        const offerEndDate = new Date(2025, 8, 30, 23, 59, 59).getTime(); // End date: 30 Sept 2025
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = offerEndDate - now;
+
+            if(distance < 0){
+                document.getElementById("countdown").innerHTML = "<span>Offer Ended!</span>";
+                clearInterval(countdownInterval);
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerText = days.toString().padStart(2,'0');
+            document.getElementById("hours").innerText = hours.toString().padStart(2,'0');
+            document.getElementById("minutes").innerText = minutes.toString().padStart(2,'0');
+            document.getElementById("seconds").innerText = seconds.toString().padStart(2,'0');
+        }
+        const countdownInterval = setInterval(updateCountdown, 1000);
+        updateCountdown();
     </script>
+
+    <style>
+        /* Countdown Boxes */
+        #countdown div {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 15px 20px;
+            border-radius: 10px;
+            min-width: 80px;
+            margin-bottom: 10px;
+        }
+        #countdown span {
+            display: block;
+            font-size: 2rem;
+        }
+    </style>
 </body>
 </html>

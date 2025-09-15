@@ -4,59 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AutoElite Motors | Premium Cars</title>
-    <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Bootstrap Icons -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
-    <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Custom CSS -->
     <link rel="stylesheet" href="css/style.css">
-    <!-- Animation Styles -->
-<link rel="stylesheet" href="css/style.css">
-<!-- Animation Script -->
-<script src="js/animations.js" defer></script>
+    <script src="js/animations.js" defer></script>
 </head>
 <body>
-  <!-- Animated Hero Section -->
-<section class="hero-section py-5">
-  <div class="container">
-      <div class="row align-items-center min-vh-100">
-          <div class="col-lg-6 hero-content">
-              <h1 class="display-3 fw-bold text-gradient mb-4 reveal" data-delay="0.2s">
-                  <span id="typewriter-text"></span>
-              </h1>
-              <p class="lead mb-4 reveal" data-delay="0.4s">
-                  Experience luxury redefined. Discover the perfect blend of performance, style, and innovation.
-              </p>
-              <div class="reveal" data-delay="0.6s">
-                  <a href="vehicles.html" class="btn btn-primary btn-lg me-3">
-                      <i class="bi bi-search me-2"></i>Explore Inventory
-                  </a>
-                  <a href="contact.html" class="btn btn-outline-light btn-lg">
-                      <i class="bi bi-chat-dots me-2"></i>Book Test Drive
-                  </a>
-              </div>
-          </div>
-          <div class="col-lg-6 reveal" data-delay="0.8s">
-              <div class="hero-image-container">
-                  <img src="https://images.pexels.com/photos/112460/pexels-photo-112460.jpeg" 
-                       alt="Luxury Car" class="img-fluid rounded-3 shadow-lg parallax" data-speed="0.3">
-                  <div class="floating-badge">
-                      <i class="bi bi-star-fill"></i>
-                      <span>Premium Selection</span>
-                  </div>
-              </div>
-          </div>
-      </div>
-  </div>
-</section>
     <!-- Navigation -->
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
         <div class="container">
-            <a class="navbar-brand" href="index.html">
-                <i class="bi bi-lightning-charge-fill me-2"></i><strong>AutoElite</strong> Motors
-            </a>
+            <a class="navbar-brand" href="index.html"><i class="bi bi-lightning-charge-fill me-2"></i>AutoElite Motors</a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
             </button>
@@ -74,40 +32,31 @@
         </div>
     </nav>
 
-    <!-- Hero Carousel -->
-    <div id="heroCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="5000">
-        <div class="carousel-inner">
-            <div class="carousel-item active">
-                <div class="carousel-image" style="background-image: url('https://images.pexels.com/photos/112460/pexels-photo-112460.jpeg');"></div>
-                <div class="carousel-caption d-none d-md-block">
-                    <h1>Find Your Dream Car</h1>
-                    <p>Luxury, Performance, and Reliability</p>
-                    <a href="vehicles.html" class="btn btn-primary btn-lg">Browse Inventory</a>
+    <!-- Hero Section -->
+    <section class="hero-section py-5 mt-5">
+        <div class="container">
+            <div class="row align-items-center min-vh-100">
+                <div class="col-lg-6">
+                    <h1 class="display-3 fw-bold text-gradient" id="typewriter-text"></h1>
+                    <p class="lead mb-4">Experience luxury redefined. Discover the perfect blend of performance, style, and innovation.</p>
+                    <a href="vehicles.html" class="btn btn-primary btn-lg me-2"><i class="bi bi-search me-2"></i>Explore Inventory</a>
+                    <a href="contact.html" class="btn btn-outline-light btn-lg"><i class="bi bi-chat-dots me-2"></i>Book Test Drive</a>
                 </div>
-            </div>
-            <div class="carousel-item">
-                <div class="carousel-image" style="background-image: url('https://images.pexels.com/photos/120049/pexels-photo-120049.jpeg');"></div>
-                <div class="carousel-caption d-none d-md-block">
-                    <h1>Premium Financing Options</h1>
-                    <p>Get behind the wheel with our flexible plans</p>
-                    <a href="services.html" class="btn btn-primary btn-lg">Learn More</a>
+                <div class="col-lg-6">
+                    <img src="https://images.pexels.com/photos/112460/pexels-photo-112460.jpeg" alt="Luxury Car" class="img-fluid rounded-3 shadow-lg parallax">
                 </div>
             </div>
         </div>
-    </div>
+    </section>
 
-    <!-- Featured Section -->
+    <!-- Featured Vehicles -->
     <section class="py-5">
         <div class="container">
-            <div class="row text-center mb-5">
-                <div class="col">
-                    <h2>Featured Vehicles</h2>
-                    <p class="lead">Discover our most popular models</p>
-                </div>
+            <div class="text-center mb-5">
+                <h2>Featured Vehicles</h2>
+                <p class="lead">Discover our most popular models</p>
             </div>
-            <div id="featuredVehicles" class="row g-4">
-                <!-- Vehicles will be loaded dynamically by JavaScript -->
-            </div>
+            <div id="featuredVehicles" class="row g-4"></div>
         </div>
     </section>
 
@@ -115,74 +64,25 @@
     <section class="bg-dark text-light py-5">
         <div class="container">
             <div class="row text-center">
-                <div class="col-md-3">
-                    <h3 class="stat-counter" data-target="500">0</h3>
-                    <p>Vehicles Sold</p>
-                </div>
-                <div class="col-md-3">
-                    <h3 class="stat-counter" data-target="98">0</h3>
-                    <p>Customer Satisfaction</p>
-                </div>
-                <div class="col-md-3">
-                    <h3 class="stat-counter" data-target="15">0</h3>
-                    <p>Years Experience</p>
-                </div>
-                <div class="col-md-3">
-                    <h3 class="stat-counter" data-target="50">0</h3>
-                    <p>Awards Won</p>
-                </div>
+                <div class="col-md-3"><h3 class="stat-counter" data-target="500">100+</h3><p>Vehicles Sold</p></div>
+                <div class="col-md-3"><h3 class="stat-counter" data-target="98">200+</h3><p>Customer Satisfaction</p></div>
+                <div class="col-md-3"><h3 class="stat-counter" data-target="15">24</h3><p>Years Experience</p></div>
+                <div class="col-md-3"><h3 class="stat-counter" data-target="50">20+</h3><p>Awards Won</p></div>
             </div>
         </div>
     </section>
 
-    <footer class="luxury-footer">
-      <div class="container footer-content">
-          <div class="row">
-              <div class="col-lg-4">
-                  <div class="footer-brand">AutoElite Motors</div>
-                  <p>Your premier destination for luxury and performance vehicles.</p>
-              </div>
-              <div class="col-lg-4 footer-column">
-                  <h5>Quick Links</h5>
-                  <ul>
-                      <li><a href="vehicles.html">Premium Inventory</a></li>
-                      <li><a href="services.html">Exclusive Services</a></li>
-                      <li><a href="contact.html">Concierge Contact</a></li>
-                  </ul>
-              </div>
-              <div class="col-lg-4 footer-column">
-                  <h5>Contact</h5>
-                  <div class="footer-contact">
-                      <p><i class="bi bi-geo-alt"></i> Sydney, Australia</p>
-                      <p><i class="bi bi-phone"></i> +61 450 792 829</p>
-                      <p><i class="bi bi-envelope"></i> shaileshbhattarai2001@gmail.com</p>
-                  </div>
-                  <div class="footer-social">
-                      <a href="#"><i class="bi bi-facebook"></i></a>
-                      <a href="#"><i class="bi bi-instagram"></i></a>
-                      <a href="#"><i class="bi bi-twitter"></i></a>
-                      <a href="#"><i class="bi bi-linkedin"></i></a>
-                  </div>
-              </div>
-          </div>
-          <div class="footer-bottom">
-              <p>&copy; 2025 AutoElite Motors. <span class="footer-credits">Crafted for Excellence</span></p>
-          </div>
-      </div>
-  </footer>
-            <hr>
-            <p class="text-center mb-0"> Let's Drive in Style</p>
-        </div>
+    <!-- Footer -->
+    <footer class="bg-dark text-light py-4 text-center">
+        <p>&copy; 2025 AutoElite Motors. Crafted for Excellence. Let's Drive in Style.</p>
     </footer>
 
-    <!-- Bootstrap & jQuery JS -->
+    <!-- JS -->
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-    <!-- Custom JS -->
     <script src="js/main.js"></script>
     <script>
-        // Initialize the carousel and load featured vehicles
-        $(document).ready(function() {
+        $(function() {
             loadFeaturedVehicles();
             initStatsCounter();
             updateWishlistCount();

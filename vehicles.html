@@ -8,648 +8,313 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/style.css">
-<script src="js/animations.js" defer></script>
+    <script src="js/animations.js" defer></script>
 </head>
 <body>
-    <!-- Navigation -->
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
-        <div class="container">
-            <a class="navbar-brand" href="index.html">
-                <i class="bi bi-lightning-charge-fill me-2"></i><strong>AutoElite</strong> Motors
-            </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
-                    <li class="nav-item"><a class="nav-link active" href="vehicles.html">Vehicles</a></li>
-                    <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
-                    <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
-                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
-                    <li class="nav-item"><a class="nav-link" href="wishlist.html"><i class="bi bi-heart-fill"></i> <span id="wishlistCount" class="badge bg-primary">0</span></a></li>
-                    <li class="nav-item"><a class="nav-link" href="compare.html"><i class="bi bi-clipboard2-data"></i> Compare</a></li>
-                </ul>
-                <button id="themeToggle" class="btn btn-outline-light ms-2"><i class="bi bi-moon-stars"></i></button>
-            </div>
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+    <div class="container">
+        <a class="navbar-brand" href="index.html"><i class="bi bi-lightning-charge-fill me-2"></i><strong>AutoElite</strong> Motors</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link active" href="vehicles.html">Vehicles</a></li>
+                <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+                <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+                <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                <li class="nav-item"><a class="nav-link" href="wishlist.html"><i class="bi bi-heart-fill"></i> <span id="wishlistCount" class="badge bg-primary">0</span></a></li>
+                <li class="nav-item"><a class="nav-link" href="compare.html"><i class="bi bi-clipboard2-data"></i> Compare</a></li>
+            </ul>
+            <button id="themeToggle" class="btn btn-outline-light ms-2"><i class="bi bi-moon-stars"></i></button>
         </div>
-    </nav>
+    </div>
+</nav>
 
-    <!-- Page Header -->
-    <header class="page-header py-5 mt-5">
-        <div class="container">
-            <div class="row">
-                <div class="col-12 text-center">
-                    <h1>Our Premium Inventory</h1>
-                    <p class="lead">Find the perfect vehicle that matches your style and needs</p>
-                </div>
+<!-- Page Header -->
+<header class="page-header py-5 mt-5 text-center">
+    <div class="container">
+        <h1>Our Premium Inventory</h1>
+        <p class="lead">Find the perfect vehicle that matches your style and needs</p>
+    </div>
+</header>
+
+<!-- Filters -->
+<section class="py-4 bg-light">
+    <div class="container">
+        <div class="row g-3">
+            <div class="col-md-3"><input type="text" id="searchInput" class="form-control" placeholder="Search by name or brand..."></div>
+            <div class="col-md-2"><select id="typeFilter" class="form-select"><option value="">All Types</option><option value="SUV">SUV</option><option value="Sedan">Sedan</option><option value="Sports Car">Sports Car</option><option value="Electric">Electric</option><option value="Wagon">Wagon</option></select></div>
+            <div class="col-md-2"><select id="brandFilter" class="form-select"><option value="">All Brands</option></select></div>
+            <div class="col-md-3">
+                <label for="priceRange" class="form-label">Max Price: $<span id="priceValue">100000</span></label>
+                <input type="range" class="form-range" id="priceRange" min="20000" max="200000" step="10000" value="100000">
             </div>
+            <div class="col-md-2"><select id="sortSelect" class="form-select"><option value="name">Sort by Name</option><option value="price-low">Price: Low to High</option><option value="price-high">Price: High to Low</option><option value="year-new">Year: Newest First</option><option value="year-old">Year: Oldest First</option></select></div>
         </div>
-    </header>
-
-    <!-- Filters & Search -->
-    <section class="py-4 bg-light">
-        <div class="container">
-            <div class="row g-3">
-                <div class="col-md-3">
-                    <input type="text" id="searchInput" class="form-control" placeholder="Search by name or brand...">
+        <div class="row mt-2">
+            <div class="col-12">
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="checkbox" id="showWishlisted" value="wishlisted">
+                    <label class="form-check-label" for="showWishlisted">Show only wishlisted</label>
                 </div>
-                <div class="col-md-2">
-                    <select id="typeFilter" class="form-select">
-                        <option value="">All Types</option>
-                        <option value="SUV">SUV</option>
-                        <option value="Sedan">Sedan</option>
-                        <option value="Sports Car">Sports Car</option>
-                        <option value="Electric">Electric</option>
-                        <option value="Wagon">Wagon</option>
-                    </select>
-                </div>
-                <div class="col-md-2">
-                    <select id="brandFilter" class="form-select">
-                        <option value="">All Brands</option>
-                        <!-- Brands will be populated by JS -->
-                    </select>
-                </div>
-                <div class="col-md-3">
-                    <label for="priceRange" class="form-label">Max Price: $<span id="priceValue">100000</span></label>
-                    <input type="range" class="form-range" id="priceRange" min="20000" max="200000" step="10000" value="100000">
-                </div>
-                <div class="col-md-2">
-                    <select id="sortSelect" class="form-select">
-                        <option value="name">Sort by Name</option>
-                        <option value="price-low">Price: Low to High</option>
-                        <option value="price-high">Price: High to Low</option>
-                        <option value="year-new">Year: Newest First</option>
-                        <option value="year-old">Year: Oldest First</option>
-                    </select>
-                </div>
-            </div>
-            <div class="row mt-2">
-                <div class="col-12">
-                    <div class="form-check form-check-inline">
-                        <input class="form-check-input" type="checkbox" id="showWishlisted" value="wishlisted">
-                        <label class="form-check-label" for="showWishlisted">Show only wishlisted</label>
-                    </div>
-                    <button id="resetFilters" class="btn btn-outline-secondary btn-sm ms-3">
-                        <i class="bi bi-arrow-clockwise"></i> Reset Filters
-                    </button>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Vehicles Grid -->
-    <section class="py-5">
-        <div class="container">
-            <div class="row">
-                <div class="col-12 mb-4">
-                    <div class="d-flex justify-content-between align-items-center">
-                        <p id="resultsCount" class="mb-0">Loading vehicles...</p>
-                        <div class="btn-group" role="group">
-                            <button type="button" class="btn btn-outline-primary active" id="gridViewBtn">
-                                <i class="bi bi-grid-3x3-gap"></i> Grid
-                            </button>
-                            <button type="button" class="btn btn-outline-primary" id="listViewBtn">
-                                <i class="bi bi-list"></i> List
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div id="vehiclesContainer" class="row g-4 view-grid">
-                <!-- Vehicles will be loaded dynamically here -->
-            </div>
-
-            <div class="row mt-5">
-                <div class="col-12 text-center">
-                    <div id="loadingSpinner" class="spinner-border text-primary" role="status">
-                        <span class="visually-hidden">Loading...</span>
-                    </div>
-                    <p id="noResults" class="text-muted d-none mt-3">
-                        <i class="bi bi-search"></i> No vehicles match your criteria. Try adjusting your filters.
-                    </p>
-                </div>
-            </div>
-
-            <!-- Pagination (for future enhancement) -->
-            <div class="row mt-4 d-none" id="paginationContainer">
-                <div class="col-12">
-                    <nav aria-label="Vehicle pagination">
-                        <ul class="pagination justify-content-center">
-                            <li class="page-item disabled">
-                                <a class="page-link" href="#" tabindex="-1">Previous</a>
-                            </li>
-                            <li class="page-item active"><a class="page-link" href="#">1</a></li>
-                            <li class="page-item"><a class="page-link" href="#">2</a></li>
-                            <li class="page-item"><a class="page-link" href="#">3</a></li>
-                            <li class="page-item">
-                                <a class="page-link" href="#">Next</a>
-                            </li>
-                        </ul>
-                    </nav>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Vehicle Detail Modal -->
-    <div class="modal fade" id="vehicleModal" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog modal-lg">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="modalVehicleName">Vehicle Details</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    <div class="row">
-                        <div class="col-md-6">
-                            <img id="modalImage" src="" class="img-fluid rounded" alt="" style="max-height: 300px; object-fit: cover;">
-                            <div class="mt-3 text-center">
-                                <button class="btn btn-outline-primary btn-sm" id="modalViewGallery">
-                                    <i class="bi bi-images"></i> View Gallery
-                                </button>
-                            </div>
-                        </div>
-                        <div class="col-md-6">
-                            <h4 id="modalName"></h4>
-                            <p id="modalBrand" class="text-muted"></p>
-                            <h3 class="text-primary my-3" id="modalPrice"></h3>
-                            <div class="mb-3">
-                                <span class="badge bg-secondary" id="modalType"></span>
-                                <span class="badge bg-info" id="modalYear"></span>
-                                <span class="badge bg-warning" id="modalMileage"></span>
-                            </div>
-                            <p id="modalDescription"></p>
-                            <div class="specifications">
-                                <h6>Specifications</h6>
-                                <div class="row">
-                                    <div class="col-6">
-                                        <small><strong>Engine:</strong> <span id="modalEngine"></span></small>
-                                    </div>
-                                    <div class="col-6">
-                                        <small><strong>Transmission:</strong> <span id="modalTransmission"></span></small>
-                                    </div>
-                                    <div class="col-6">
-                                        <small><strong>Fuel Type:</strong> <span id="modalFuel"></span></small>
-                                    </div>
-                                    <div class="col-6">
-                                        <small><strong>Drivetrain:</strong> <span id="modalDrivetrain">N/A</span></small>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="features mt-3">
-                                <h6>Key Features</h6>
-                                <div id="modalFeatures" class="d-flex flex-wrap gap-1">
-                                    <!-- Features will be added here -->
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
-                        <i class="bi bi-x"></i> Close
-                    </button>
-                    <button type="button" class="btn btn-outline-primary" id="modalCompareBtn">
-                        <i class="bi bi-clipboard2-plus"></i> Compare
-                    </button>
-                    <button type="button" class="btn btn-primary" id="modalWishlistBtn">
-                        <i class="bi bi-heart"></i> Add to Wishlist
-                    </button>
-                    <button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#bookingModal">
-                        <i class="bi bi-calendar-check"></i> Book Test Drive
-                    </button>
-                </div>
+                <button id="resetFilters" class="btn btn-outline-secondary btn-sm ms-3"><i class="bi bi-arrow-clockwise"></i> Reset Filters</button>
             </div>
         </div>
     </div>
+</section>
 
-    <!-- Booking Modal -->
-    <div class="modal fade" id="bookingModal" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Book Test Drive</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+<!-- Vehicles Grid -->
+<section class="py-5">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <p id="resultsCount" class="mb-0">Loading vehicles...</p>
+            <div class="btn-group" role="group">
+                <button class="btn btn-outline-primary active" id="gridViewBtn"><i class="bi bi-grid-3x3-gap"></i> Grid</button>
+                <button class="btn btn-outline-primary" id="listViewBtn"><i class="bi bi-list"></i> List</button>
+            </div>
+        </div>
+        <div id="vehiclesContainer" class="row g-4 view-grid"></div>
+        <div class="text-center mt-5">
+            <div id="loadingSpinner" class="spinner-border text-primary" role="status"><span class="visually-hidden">Loading...</span></div>
+            <p id="noResults" class="text-muted d-none mt-3"><i class="bi bi-search"></i> No vehicles match your criteria.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Vehicle Modal -->
+<div class="modal fade" id="vehicleModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalVehicleName">Vehicle Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body row">
+                <div class="col-md-6 text-center">
+                    <img id="modalImage" class="img-fluid rounded mb-3" style="max-height:300px;object-fit:cover;" alt="">
+                    <button class="btn btn-outline-primary btn-sm" id="modalViewGallery"><i class="bi bi-images"></i> View Gallery</button>
                 </div>
+                <div class="col-md-6">
+                    <h4 id="modalName"></h4>
+                    <p id="modalBrand" class="text-muted"></p>
+                    <h3 class="text-primary my-3" id="modalPrice"></h3>
+                    <div class="mb-3">
+                        <span class="badge bg-secondary" id="modalType"></span>
+                        <span class="badge bg-info" id="modalYear"></span>
+                        <span class="badge bg-warning" id="modalMileage"></span>
+                    </div>
+                    <p id="modalDescription"></p>
+                    <div class="specifications row">
+                        <div class="col-6"><small><strong>Engine:</strong> <span id="modalEngine"></span></small></div>
+                        <div class="col-6"><small><strong>Transmission:</strong> <span id="modalTransmission"></span></small></div>
+                        <div class="col-6"><small><strong>Fuel Type:</strong> <span id="modalFuel"></span></small></div>
+                        <div class="col-6"><small><strong>Drivetrain:</strong> <span id="modalDrivetrain">N/A</span></small></div>
+                    </div>
+                    <div class="features mt-3"><h6>Key Features</h6><div id="modalFeatures" class="d-flex flex-wrap gap-1"></div></div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><i class="bi bi-x"></i> Close</button>
+                <button type="button" class="btn btn-outline-primary" id="modalCompareBtn"><i class="bi bi-clipboard2-plus"></i> Compare</button>
+                <button type="button" class="btn btn-primary" id="modalWishlistBtn"><i class="bi bi-heart"></i> Add to Wishlist</button>
+                <button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#bookingModal"><i class="bi bi-calendar-check"></i> Book Test Drive</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Booking Modal -->
+<div class="modal fade" id="bookingModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form id="bookingForm">
+                <div class="modal-header"><h5 class="modal-title">Book Test Drive</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
                 <div class="modal-body">
-                    <form id="bookingForm">
-                        <div class="mb-3">
-                            <label for="bookingVehicle" class="form-label">Vehicle</label>
-                            <input type="text" class="form-control" id="bookingVehicle" readonly>
-                        </div>
-                        <div class="mb-3">
-                            <label for="bookingName" class="form-label">Full Name *</label>
-                            <input type="text" class="form-control" id="bookingName" required>
-                        </div>
-                        <div class="mb-3">
-                            <label for="bookingEmail" class="form-label">Email *</label>
-                            <input type="email" class="form-control" id="bookingEmail" required>
-                        </div>
-                        <div class="mb-3">
-                            <label for="bookingPhone" class="form-label">Phone *</label>
-                            <input type="tel" class="form-control" id="bookingPhone" required>
-                        </div>
-                        <div class="mb-3">
-                            <label for="bookingDate" class="form-label">Preferred Date *</label>
-                            <input type="date" class="form-control" id="bookingDate" required min="<?= date('Y-m-d') ?>">
-                        </div>
-                        <div class="mb-3">
-                            <label for="bookingTime" class="form-label">Preferred Time *</label>
-                            <select class="form-select" id="bookingTime" required>
-                                <option value="">Select time</option>
-                                <option value="09:00">9:00 AM</option>
-                                <option value="10:00">10:00 AM</option>
-                                <option value="11:00">11:00 AM</option>
-                                <option value="14:00">2:00 PM</option>
-                                <option value="15:00">3:00 PM</option>
-                                <option value="16:00">4:00 PM</option>
-                            </select>
-                        </div>
-                    </form>
+                    <input type="text" class="form-control mb-3" id="bookingVehicle" readonly>
+                    <input type="text" class="form-control mb-3" id="bookingName" placeholder="Full Name *" required>
+                    <input type="email" class="form-control mb-3" id="bookingEmail" placeholder="Email *" required>
+                    <input type="tel" class="form-control mb-3" id="bookingPhone" placeholder="Phone *" required>
+                    <input type="date" class="form-control mb-3" id="bookingDate" required>
+                    <select class="form-select mb-3" id="bookingTime" required>
+                        <option value="">Select time</option>
+                        <option value="09:00">9:00 AM</option>
+                        <option value="10:00">10:00 AM</option>
+                        <option value="11:00">11:00 AM</option>
+                        <option value="14:00">2:00 PM</option>
+                        <option value="15:00">3:00 PM</option>
+                        <option value="16:00">4:00 PM</option>
+                    </select>
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                    <button type="submit" form="bookingForm" class="btn btn-primary">Book Now</button>
+                    <button type="submit" class="btn btn-primary">Book Now</button>
                 </div>
-            </div>
+            </form>
         </div>
     </div>
+</div>
 
-    <!-- Footer -->
-    <footer class="bg-dark text-light py-4 mt-5">
-        <div class="container">
-            <div class="row">
-                <div class="col-md-4">
-                    <h5>AutoElite Motors</h5>
-                    <p>Your trusted partner for premium vehicles since 2008.</p>
-                </div>
-                <div class="col-md-4">
-                    <h5>Quick Links</h5>
-                    <ul class="list-unstyled">
-                        <li><a href="vehicles.html" class="text-light">Vehicles</a></li>
-                        <li><a href="services.html" class="text-light">Services</a></li>
-                        <li><a href="contact.html" class="text-light">Contact Us</a></li>
-                    </ul>
-                </div>
-                <div class="col-md-4">
-                    <h5>Contact</h5>
-                    <p><i class="bi bi-geo-alt"></i> 123 Luxury Lane, Melbourne</p>
-                    <p><i class="bi bi-phone"></i> (03) 1234 5678</p>
-                </div>
-            </div>
-            <hr>
-            <p class="text-center mb-0">&copy; 2025 AutoElite Motors. TECH4200 Assessment Project.</p>
-        </div>
-    </footer>
+<!-- Footer -->
+<footer class="bg-dark text-light py-4 mt-5">
+    <div class="container row">
+        <div class="col-md-4"><h5>AutoElite Motors</h5><p>Your trusted partner for premium vehicles since 2001.</p></div>
+        <div class="col-md-4"><h5>Quick Links</h5><ul class="list-unstyled"><li><a href="vehicles.html" class="text-light">Vehicles</a></li><li><a href="services.html" class="text-light">Services</a></li><li><a href="contact.html" class="text-light">Contact Us</a></li></ul></div>
+        <div class="col-md-4"><h5>Contact</h5><p><i class="bi bi-geo-alt"></i> Sydney Australia </p><p><i class="bi bi-phone"></i> +61 450 792 829</p></div>
+        <div class="col-12 text-center mt-3">&copy; 2025 AutoElite Motors. Lets Drive in Style.</div>
+    </div>
+</footer>
 
-    <!-- Scripts -->
-    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="js/main.js"></script>
-    <script>
-        // Global variables
-        let allVehicles = [];
-        let filteredVehicles = [];
-        let currentFilters = {
-            search: '',
-            type: '',
-            brand: '',
-            maxPrice: 100000,
-            sortBy: 'name',
-            showWishlisted: false
-        };
+<!-- Scripts -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/main.js"></script>
+<script>
+$(document).ready(function() {
+    let allVehicles=[], filteredVehicles=[], filters={search:'',type:'',brand:'',maxPrice:100000,sortBy:'name',showWishlisted:false};
 
-        $(document).ready(function() {
-            initializeVehiclesPage();
-            updateWishlistCount();
-            
-            // Event listeners
-            $('#searchInput').on('input', debounce(() => {
-                currentFilters.search = $('#searchInput').val();
-                filterVehicles();
-            }, 300));
-            
-            $('#typeFilter, #brandFilter, #sortSelect').on('change', function() {
-                currentFilters.type = $('#typeFilter').val();
-                currentFilters.brand = $('#brandFilter').val();
-                currentFilters.sortBy = $('#sortSelect').val();
-                filterVehicles();
-            });
-            
-            $('#priceRange').on('input', function() {
-                currentFilters.maxPrice = parseInt($(this).val());
-                $('#priceValue').text(currentFilters.maxPrice.toLocaleString());
-                filterVehicles();
-            });
-            
-            $('#showWishlisted').on('change', function() {
-                currentFilters.showWishlisted = $(this).is(':checked');
-                filterVehicles();
-            });
-            
-            $('#resetFilters').on('click', resetFilters);
-            
-            $('#gridViewBtn').on('click', function() {
-                $('#vehiclesContainer').removeClass('view-list').addClass('view-grid');
-                $(this).addClass('active');
-                $('#listViewBtn').removeClass('active');
-            });
-            
-            $('#listViewBtn').on('click', function() {
-                $('#vehiclesContainer').removeClass('view-grid').addClass('view-list');
-                $(this).addClass('active');
-                $('#gridViewBtn').removeClass('active');
-            });
-            
-            // Booking form submission
-            $('#bookingForm').on('submit', function(e) {
-                e.preventDefault();
-                $('#bookingModal').modal('hide');
-                showToast('Test drive booked successfully! We will contact you to confirm.', 'success');
-            });
+    // Set min date for booking
+    $('#bookingDate').attr('min', new Date().toISOString().split('T')[0]);
+
+    const debounce=(fn,wait)=>{let t; return (...args)=>{clearTimeout(t); t=setTimeout(()=>fn(...args), wait);}};
+
+    async function init() {
+        $('#loadingSpinner').show();
+        allVehicles=await loadVehiclesData();
+        populateBrands();
+        filteredVehicles=[...allVehicles];
+        renderVehicles();
+        updateCount();
+        $('#loadingSpinner').hide();
+    }
+
+    function populateBrands() {
+        const brands=[...new Set(allVehicles.map(v=>v.brand))].sort();
+        brands.forEach(b=>$('#brandFilter').append(`<option value="${b}">${b}</option>`));
+    }
+
+    function filterVehicles() {
+        filteredVehicles=allVehicles.filter(v=>{
+            const s=filters.search.toLowerCase();
+            return (!s||v.name.toLowerCase().includes(s)||v.brand.toLowerCase().includes(s)||v.description.toLowerCase().includes(s))
+            &&(!filters.type||v.type===filters.type)
+            &&(!filters.brand||v.brand===filters.brand)
+            &&v.price<=filters.maxPrice
+            &&(!filters.showWishlisted||isInWishlist(v.id));
         });
+        sortVehicles();
+        renderVehicles();
+        updateCount();
+    }
 
-        async function initializeVehiclesPage() {
-            try {
-                $('#loadingSpinner').show();
-                allVehicles = await loadVehiclesData();
-                
-                if (allVehicles.length > 0) {
-                    populateBrandFilter();
-                    filteredVehicles = [...allVehicles];
-                    renderVehicles();
-                    updateResultsCount();
-                } else {
-                    $('#noResults').removeClass('d-none').text('No vehicles available.');
-                }
-            } catch (error) {
-                console.error('Error initializing vehicles page:', error);
-                $('#noResults').removeClass('d-none').text('Error loading vehicles. Please try again later.');
-            } finally {
-                $('#loadingSpinner').hide();
-            }
+    function sortVehicles() {
+        switch(filters.sortBy){
+            case 'price-low': filteredVehicles.sort((a,b)=>a.price-b.price); break;
+            case 'price-high': filteredVehicles.sort((a,b)=>b.price-a.price); break;
+            case 'year-new': filteredVehicles.sort((a,b)=>b.year-a.year); break;
+            case 'year-old': filteredVehicles.sort((a,b)=>a.year-b.year); break;
+            default: filteredVehicles.sort((a,b)=>a.name.localeCompare(b.name));
         }
+    }
+    // ===== Compare Vehicles =====
+function getCompareList() {
+    return JSON.parse(localStorage.getItem('compareList') || '[]');
+}
 
-        function populateBrandFilter() {
-            const brands = [...new Set(allVehicles.map(vehicle => vehicle.brand))].sort();
-            const brandFilter = $('#brandFilter');
-            
-            brands.forEach(brand => {
-                brandFilter.append(`<option value="${brand}">${brand}</option>`);
-            });
-        }
+function saveCompareList(list) {
+    localStorage.setItem('compareList', JSON.stringify(list));
+}
 
-        function filterVehicles() {
-            filteredVehicles = allVehicles.filter(vehicle => {
-                // Search filter
-                const searchTerm = currentFilters.search.toLowerCase();
-                const matchesSearch = !searchTerm || 
-                    vehicle.name.toLowerCase().includes(searchTerm) ||
-                    vehicle.brand.toLowerCase().includes(searchTerm) ||
-                    vehicle.description.toLowerCase().includes(searchTerm);
-                
-                // Type filter
-                const matchesType = !currentFilters.type || vehicle.type === currentFilters.type;
-                
-                // Brand filter
-                const matchesBrand = !currentFilters.brand || vehicle.brand === currentFilters.brand;
-                
-                // Price filter
-                const matchesPrice = vehicle.price <= currentFilters.maxPrice;
-                
-                // Wishlist filter
-                const matchesWishlist = !currentFilters.showWishlisted || isInWishlist(vehicle.id);
-                
-                return matchesSearch && matchesType && matchesBrand && matchesPrice && matchesWishlist;
-            });
-            
-            // Sort vehicles
-            sortVehicles();
-            
-            // Render results
-            renderVehicles();
-            updateResultsCount();
-        }
+// Add vehicle to compare list
+function addToCompare(vehicle) {
+    let list = getCompareList();
+    if(!list.find(v => v.id === vehicle.id)){
+        list.push(vehicle);
+        saveCompareList(list);
+        alert(`${vehicle.name} added to compare!`);
+    } else {
+        alert(`${vehicle.name} is already in compare list.`);
+    }
+}
 
-        function sortVehicles() {
-            switch (currentFilters.sortBy) {
-                case 'price-low':
-                    filteredVehicles.sort((a, b) => a.price - b.price);
-                    break;
-                case 'price-high':
-                    filteredVehicles.sort((a, b) => b.price - a.price);
-                    break;
-                case 'year-new':
-                    filteredVehicles.sort((a, b) => b.year - a.year);
-                    break;
-                case 'year-old':
-                    filteredVehicles.sort((a, b) => a.year - b.year);
-                    break;
-                case 'name':
-                default:
-                    filteredVehicles.sort((a, b) => a.name.localeCompare(b.name));
-                    break;
-            }
-        }
+function removeFromCompare(id) {
+    let list = getCompareList();
+    list = list.filter(v => v.id !== id);
+    saveCompareList(list);
+}
 
-        function renderVehicles() {
-            const container = $('#vehiclesContainer');
-            container.empty();
-            
-            if (filteredVehicles.length === 0) {
-                $('#noResults').removeClass('d-none');
-                return;
-            }
-            
-            $('#noResults').addClass('d-none');
-            
-            filteredVehicles.forEach(vehicle => {
-                const isWishlisted = isInWishlist(vehicle.id);
-                const vehicleCard = `
-                    <div class="col-md-6 col-lg-4 vehicle-item">
-                        <div class="card vehicle-card h-100">
-                            <img src="${vehicle.image}" class="card-img-top" alt="${vehicle.name}" style="height: 200px; object-fit: cover;">
-                            <button class="btn btn-sm wishlist-btn ${isWishlisted ? 'btn-danger' : 'btn-outline-danger'}" 
-                                data-vehicle-id="${vehicle.id}" data-bs-toggle="tooltip" title="${isWishlisted ? 'Remove from wishlist' : 'Add to wishlist'}">
-                                <i class="bi ${isWishlisted ? 'bi-heart-fill' : 'bi-heart'}"></i>
-                            </button>
-                            <div class="card-body">
-                                <h5 class="card-title">${vehicle.name}</h5>
-                                <h6 class="text-muted">${vehicle.brand}</h6>
-                                <h4 class="text-primary my-2">${formatPrice(vehicle.price)}</h4>
-                                <div class="mb-3">
-                                    <span class="badge bg-secondary">${vehicle.type}</span>
-                                    <span class="badge bg-info">${vehicle.year}</span>
-                                    <span class="badge bg-warning">${vehicle.mileage.toLocaleString()} km</span>
-                                </div>
-                                <p class="card-text">${vehicle.description.substring(0, 100)}...</p>
-                                <div class="btn-group w-100">
-                                    <button class="btn btn-outline-primary btn-sm view-details" data-vehicle-id="${vehicle.id}">
-                                        <i class="bi bi-eye me-1"></i>Details
-                                    </button>
-                                    <button class="btn btn-primary btn-sm add-to-compare" data-vehicle-id="${vehicle.id}">
-                                        <i class="bi bi-clipboard2-plus me-1"></i>Compare
-                                    </button>
-                                </div>
-                            </div>
+function clearCompare() {
+    localStorage.removeItem('compareList');
+}
+
+    function renderVehicles() {
+        const c=$('#vehiclesContainer'); c.empty();
+        if(!filteredVehicles.length){$('#noResults').removeClass('d-none'); return;}
+        $('#noResults').addClass('d-none');
+        filteredVehicles.forEach(v=>{
+            const w=isInWishlist(v.id);
+            c.append(`<div class="col-md-6 col-lg-4 vehicle-item">
+                <div class="card h-100">
+                    <img src="${v.image}" class="card-img-top" style="height:200px;object-fit:cover;" alt="${v.name}">
+                    <button class="btn btn-sm wishlist-btn ${w?'btn-danger':'btn-outline-danger'}" data-vehicle-id="${v.id}" title="${w?'Remove from wishlist':'Add to wishlist'}"><i class="bi ${w?'bi-heart-fill':'bi-heart'}"></i></button>
+                    <div class="card-body">
+                        <h5 class="card-title">${v.name}</h5>
+                        <h6 class="text-muted">${v.brand}</h6>
+                        <h4 class="text-primary my-2">$${v.price.toLocaleString()}</h4>
+                        <div class="mb-3"><span class="badge bg-secondary">${v.type}</span> <span class="badge bg-info">${v.year}</span> <span class="badge bg-warning">${v.mileage.toLocaleString()} km</span></div>
+                        <p class="card-text">${v.description.substring(0,100)}...</p>
+                        <div class="btn-group w-100">
+                            <button class="btn btn-outline-primary btn-sm view-details" data-vehicle-id="${v.id}"><i class="bi bi-eye me-1"></i>Details</button>
+                            <button class="btn btn-primary btn-sm add-to-compare" data-vehicle-id="${v.id}"><i class="bi bi-clipboard2-plus me-1"></i>Compare</button>
                         </div>
                     </div>
-                `;
-                container.append(vehicleCard);
-            });
-            
-            // Initialize tooltips and event listeners
-            $('[data-bs-toggle="tooltip"]').tooltip();
-            attachVehicleEventListeners();
-        }
+                </div>
+            </div>`);
+        });
+        $('[data-bs-toggle="tooltip"]').tooltip();
+        attachEvents();
+    }
 
-        function attachVehicleEventListeners() {
-            // Wishlist buttons
-            $('.wishlist-btn').on('click', function() {
-                const vehicleId = $(this).data('vehicle-id');
-                const vehicle = allVehicles.find(v => v.id === vehicleId);
-                
-                if (isInWishlist(vehicleId)) {
-                    removeFromWishlist(vehicleId);
-                    $(this).removeClass('btn-danger').addClass('btn-outline-danger');
-                    $(this).find('i').removeClass('bi-heart-fill').addClass('bi-heart');
-                    $(this).attr('title', 'Add to wishlist').tooltip('dispose').tooltip();
-                } else {
-                    if (saveToWishlist(vehicle)) {
-                        $(this).removeClass('btn-outline-danger').addClass('btn-danger');
-                        $(this).find('i').removeClass('bi-heart').addClass('bi-heart-fill');
-                        $(this).attr('title', 'Remove from wishlist').tooltip('dispose').tooltip();
-                    }
-                }
-                updateWishlistCount();
-            });
-            
-            // View details buttons
-            $('.view-details').on('click', function() {
-                const vehicleId = $(this).data('vehicle-id');
-                showVehicleDetails(vehicleId);
-            });
-            
-            // Add to compare buttons
-            $('.add-to-compare').on('click', function() {
-                const vehicleId = $(this).data('vehicle-id');
-                const vehicle = allVehicles.find(v => v.id === vehicleId);
-                if (vehicle) {
-                    addToCompare(vehicle);
-                }
-            });
-        }
+    function attachEvents() {
+        $('.wishlist-btn').off('click').on('click',function(){
+            const id=$(this).data('vehicle-id'); const v=allVehicles.find(x=>x.id===id);
+            if(isInWishlist(id)){removeFromWishlist(id); $(this).removeClass('btn-danger').addClass('btn-outline-danger').find('i').removeClass('bi-heart-fill').addClass('bi-heart');}
+            else if(saveToWishlist(v)){ $(this).removeClass('btn-outline-danger').addClass('btn-danger').find('i').removeClass('bi-heart').addClass('bi-heart-fill'); }
+            updateWishlistCount();
+        });
+        $('.view-details').off('click').on('click',function(){showVehicleDetails($(this).data('vehicle-id'));});
+        $('.add-to-compare').off('click').on('click',function(){const v=allVehicles.find(x=>x.id==$(this).data('vehicle-id')); if(v)addToCompare(v);});
+    }
 
-        function showVehicleDetails(vehicleId) {
-            const vehicle = allVehicles.find(v => v.id === vehicleId);
-            if (!vehicle) return;
-            
-            // Populate modal
-            $('#modalVehicleName').text(vehicle.name);
-            $('#modalImage').attr('src', vehicle.image).attr('alt', vehicle.name);
-            $('#modalName').text(vehicle.name);
-            $('#modalBrand').text(vehicle.brand);
-            $('#modalPrice').text(formatPrice(vehicle.price));
-            $('#modalType').text(vehicle.type);
-            $('#modalYear').text(vehicle.year);
-            $('#modalMileage').text(`${vehicle.mileage.toLocaleString()} km`);
-            $('#modalDescription').text(vehicle.description);
-            $('#modalEngine').text(vehicle.engine);
-            $('#modalTransmission').text(vehicle.transmission);
-            $('#modalFuel').text(vehicle.fuelType);
-            
-            // Populate features
-            const featuresContainer = $('#modalFeatures');
-            featuresContainer.empty();
-            if (vehicle.features && vehicle.features.length > 0) {
-                vehicle.features.forEach(feature => {
-                    featuresContainer.append(`<span class="badge bg-light text-dark">${feature}</span>`);
-                });
-            }
-            
-            // Set booking form vehicle
-            $('#bookingVehicle').val(`${vehicle.brand} ${vehicle.name}`);
-            
-            // Update wishlist button state
-            const isWishlisted = isInWishlist(vehicleId);
-            $('#modalWishlistBtn')
-                .html(`<i class="bi ${isWishlisted ? 'bi-heart-fill' : 'bi-heart'}"></i> ${isWishlisted ? 'Remove from' : 'Add to'} Wishlist`)
-                .toggleClass('btn-primary', !isWishlisted)
-                .toggleClass('btn-danger', isWishlisted);
-            
-            // Add event listeners to modal buttons
-            $('#modalWishlistBtn').off('click').on('click', function() {
-                if (isWishlisted) {
-                    removeFromWishlist(vehicleId);
-                    $(this).html('<i class="bi bi-heart"></i> Add to Wishlist')
-                        .removeClass('btn-danger').addClass('btn-primary');
-                } else {
-                    if (saveToWishlist(vehicle)) {
-                        $(this).html('<i class="bi bi-heart-fill"></i> Remove from Wishlist')
-                            .removeClass('btn-primary').addClass('btn-danger');
-                    }
-                }
-                updateWishlistCount();
-                $('#vehicleModal').modal('hide');
-            });
-            
-            $('#modalCompareBtn').off('click').on('click', function() {
-                addToCompare(vehicle);
-                $('#vehicleModal').modal('hide');
-            });
-            
-            // Show modal
-            $('#vehicleModal').modal('show');
-        }
+    function showVehicleDetails(id) {
+        const v=allVehicles.find(x=>x.id==id); if(!v)return;
+        $('#modalVehicleName').text(v.name); $('#modalImage').attr({src:v.image,alt:v.name}); $('#modalName').text(v.name); $('#modalBrand').text(v.brand); $('#modalPrice').text(`$${v.price.toLocaleString()}`);
+        $('#modalType').text(v.type); $('#modalYear').text(v.year); $('#modalMileage').text(`${v.mileage.toLocaleString()} km`); $('#modalDescription').text(v.description);
+        $('#modalEngine').text(v.engine); $('#modalTransmission').text(v.transmission); $('#modalFuel').text(v.fuelType);
+        const fC=$('#modalFeatures'); fC.empty(); v.features?.forEach(f=>fC.append(`<span class="badge bg-secondary">${f}</span>`));
+        $('#modalWishlistBtn').off('click').on('click',()=>{$('.wishlist-btn[data-vehicle-id="'+v.id+'"]').click();});
+        $('#modalCompareBtn').off('click').on('click',()=>{addToCompare(v);});
+        $('#bookingVehicle').val(v.name);
+        new bootstrap.Modal(document.getElementById('vehicleModal')).show();
+    }
 
-        function updateResultsCount() {
-            const count = filteredVehicles.length;
-            const total = allVehicles.length;
-            let message = `Showing ${count} of ${total} vehicle${total !== 1 ? 's' : ''}`;
-            
-            if (currentFilters.search || currentFilters.type || currentFilters.brand || currentFilters.maxPrice < 200000) {
-                message += ' (filtered)';
-            }
-            
-            $('#resultsCount').text(message);
-        }
+    // Filter Inputs
+    $('#searchInput').on('input',debounce(function(){filters.search=$(this).val(); filterVehicles();},300));
+    $('#typeFilter').on('change',function(){filters.type=$(this).val(); filterVehicles();});
+    $('#brandFilter').on('change',function(){filters.brand=$(this).val(); filterVehicles();});
+    $('#priceRange').on('input',function(){filters.maxPrice=parseInt(this.value); $('#priceValue').text(this.value); filterVehicles();});
+    $('#sortSelect').on('change',function(){filters.sortBy=$(this).val(); filterVehicles();});
+    $('#showWishlisted').on('change',function(){filters.showWishlisted=this.checked; filterVehicles();});
+    $('#resetFilters').on('click',function(){filters={search:'',type:'',brand:'',maxPrice:100000,sortBy:'name',showWishlisted:false};$('#searchInput').val('');$('#typeFilter').val('');$('#brandFilter').val('');$('#priceRange').val(100000);$('#priceValue').text(100000);$('#sortSelect').val('name');$('#showWishlisted').prop('checked',false);filterVehicles();});
 
-        function resetFilters() {
-            $('#searchInput').val('');
-            $('#typeFilter').val('');
-            $('#brandFilter').val('');
-            $('#priceRange').val(100000);
-            $('#priceValue').text('100000');
-            $('#sortSelect').val('name');
-            $('#showWishlisted').prop('checked', false);
-            
-            currentFilters = {
-                search: '',
-                type: '',
-                brand: '',
-                maxPrice: 100000,
-                sortBy: 'name',
-                showWishlisted: false
-            };
-            
-            filterVehicles();
-            showToast('Filters reset successfully', 'info');
-        }
+    // Grid/List Toggle
+    $('#gridViewBtn').on('click',()=>{$('#vehiclesContainer').removeClass('view-list').addClass('view-grid'); $('#gridViewBtn').addClass('active'); $('#listViewBtn').removeClass('active');});
+    $('#listViewBtn').on('click',()=>{$('#vehiclesContainer').removeClass('view-grid').addClass('view-list'); $('#listViewBtn').addClass('active'); $('#gridViewBtn').removeClass('active');});
 
-        function debounce(func, wait) {
-            let timeout;
-            return function executedFunction(...args) {
-                const later = () => {
-                    clearTimeout(timeout);
-                    func(...args);
-                };
-                clearTimeout(timeout);
-                timeout = setTimeout(later, wait);
-            };
-        }
-    </script>
+    init();
+});
+</script>
 </body>
 </html>

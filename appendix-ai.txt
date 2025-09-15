@@ -1,13 +1,27 @@
+Appendix A – AI Usage Statement
+
 I used Generative AI (ChatGPT) for research and idea generation as permitted under Level 2 of the KBS Generative AI Traffic Lights policy.
 
 Prompt 1: "Generate a JSON structure for car data including make, model, year, price, and specifications for a car dealership website."
-Response: [JSON structure similar to what was provided]
-How used: Used as a template to structure my vehicle data file (data/cars.json).
+Response: JSON structure including vehicle details such as name, brand, price, year, engine, transmission, fuel type, horsepower, and features.
+How used: Used as a template to structure my vehicle data file (js/vehiclesData.js).
 
 Prompt 2: "Provide example JavaScript functions for a wishlist system using localStorage."
-Response: [Code for getWishlist, saveToWishlist functions]
-How used: Referenced to understand the logic and pattern for implementing my wishlist feature.
+Response: Example functions including getWishlist(), saveToWishlist(), and removeFromWishlist().
+How used: Referenced the logic to implement the wishlist feature and update the wishlist count dynamically.
 
-Prompt 3: "Suggest a color scheme for a luxury car dealership website."
-Response: Suggested dark blue, silver, and accent colors for a premium look.
-How used: Inspired the color choices in my custom CSS styling.
+Prompt 3: "Suggest a layout and styling ideas for a luxury car dealership website."
+Response: Recommendations for dark/light themes, modern typography, card layouts for vehicles, and highlight sections for featured vehicles.
+How used: Inspired the design of the homepage, hero section, and featured vehicles section.
+
+Prompt 4: "Provide example JavaScript code for a vehicle comparison table."
+Response: Example code for adding/removing vehicles to a comparison list and displaying a dynamic comparison table.
+How used: Used as a reference to implement the Compare Vehicles page functionality.
+
+Prompt 5: "Suggest features to include on a car dealership website to enhance user experience."
+Response: Recommended features such as search and filter options, quick view modals, wishlist, comparison tools, and featured vehicles sections.
+How used: Guided the development of the website’s functionality and interactive features.
+
+Prompt 6: "Provide example code for a responsive featured vehicles section."
+Response: Sample code for displaying vehicles in a responsive card grid layout with images, name, brand, price, and action buttons.
+How used: Implemented the featured vehicles section on the homepage, making it responsive across devices.

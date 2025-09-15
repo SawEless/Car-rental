@@ -1,688 +1,437 @@
-// ===== AUTOELITE MOTORS - MAIN APPLICATION JS =====
+// ===== AUTOELITE MOTORS - MAIN.JS (Refined) =====
 
-// Wait for the DOM to be fully loaded
-document.addEventListener('DOMContentLoaded', function () {
+document.addEventListener("DOMContentLoaded", () => {
   initializeApp();
+  setupThemeToggle();
+  enableBootstrapTooltips();
 });
 
+// === APP INITIALIZATION ===
 function initializeApp() {
   loadThemePreference();
   updateWishlistCount();
   initializeTypewriter();
-  initializePageSpecificFunctions();
+  initializePageFunctions();
 }
 
-// === THEME TOGGLE FUNCTIONALITY ===
+// === THEME HANDLING ===
+function setupThemeToggle() {
+  const toggle = document.getElementById("themeToggle");
+  if (!toggle) return;
+
+  toggle.addEventListener("click", () => {
+    const current = document.documentElement.getAttribute("data-bs-theme");
+    const next = current === "light" ? "dark" : "light";
+    document.documentElement.setAttribute("data-bs-theme", next);
+    localStorage.setItem("theme", next);
+    updateThemeIcon(next);
+    document.body.style.opacity = 0;
+    setTimeout(() => {
+      document.body.style.opacity = 1;
+      document.body.style.transition = "opacity 0.3s ease";
+    }, 50);
+  });
+}
+
 function loadThemePreference() {
-  const savedTheme = localStorage.getItem('theme') || 'dark';
-  document.documentElement.setAttribute('data-bs-theme', savedTheme);
-  updateThemeIcon(savedTheme);
-}
-
-function toggleTheme() {
-  const currentTheme = document.documentElement.getAttribute('data-bs-theme');
-  const newTheme = currentTheme === 'light' ? 'dark' : 'light';
-  document.documentElement.setAttribute('data-bs-theme', newTheme);
-  localStorage.setItem('theme', newTheme);
-  updateThemeIcon(newTheme);
-  
-  // Add theme transition animation
-  document.body.style.opacity = '0';
-  setTimeout(() => {
-      document.body.style.opacity = '1';
-      document.body.style.transition = 'opacity 0.3s ease';
-  }, 50);
+  const saved = localStorage.getItem("theme") || "dark";
+  document.documentElement.setAttribute("data-bs-theme", saved);
+  updateThemeIcon(saved);
 }
 
 function updateThemeIcon(theme) {
-  const icon = document.querySelector('#themeToggle i');
-  if (icon) {
-      icon.className = theme === 'light' ? 'bi bi-moon-stars' : 'bi bi-sun';
-  }
+  const icon = document.querySelector("#themeToggle i");
+  if (!icon) return;
+  icon.className = theme === "light" ? "bi bi-moon-stars" : "bi bi-sun";
 }
 
-// === WISHLIST FUNCTIONALITY (USING LOCALSTORAGE) ===
-function getWishlist() {
-  return JSON.parse(localStorage.getItem('wishlist')) || [];
+function enableBootstrapTooltips() {
+  document.querySelectorAll("[data-bs-toggle='tooltip']").forEach(el => {
+    new bootstrap.Tooltip(el);
+  });
 }
+
+// === VEHICLE DATA ===
+async function loadVehiclesData() {
+  return [
+    {
+      id: 1, name: "Tesla Model S", brand: "Tesla", price: 120000, year: 2024,
+      type: "Electric", mileage: 5000, description: "Luxury electric sedan with autopilot features.",
+      image: "assets/images/x.jpg", engine: "Dual Motor", transmission: "Automatic",
+      fuelType: "Electric", horsepower: 670, features: ["Autopilot", "Premium Sound", "Panoramic Roof"]
+    },
+    {
+      id: 2, name: "BMW X5", brand: "BMW", price: 95000, year: 2023, type: "SUV", mileage: 10000,
+      description: "Spacious luxury SUV with cutting-edge technology.",
+      image: "assets/images/x.jpg", engine: "3.0L Turbo", transmission: "Automatic",
+      fuelType: "Petrol", horsepower: 456, features: ["All-Wheel Drive", "Leather Seats", "Navigation"]
+    },
+    {
+      id: 3, name: "Mercedes C-Class", brand: "Mercedes-Benz", price: 80000, year: 2022, type: "Sedan", mileage: 15000,
+      description: "Executive sedan combining comfort and performance.",
+      image: "assets/images/me.jpg", engine: "2.0L Turbo", transmission: "Automatic",
+      fuelType: "Petrol", horsepower: 255, features: ["Adaptive Cruise", "LED Lights", "Wireless Charging"]
+    },
+    
+    
+  {
+    id: 4,
+    name: "BMW X7",
+    brand: "BMW",
+    price: 98000,
+    year: 2023,
+    type: "SUV",
+    mileage: 12000,
+    description: "Premium full-size SUV with spacious interior and advanced tech.",
+    image: "assets/images/bmw.jpg",
+    engine: "4.4L V8 TwinTurbo",
+    transmission: "Automatic",
+    fuelType: "Petrol",
+    horsepower: 523,
+    features: ["All-Wheel Drive", "Leather Seats", "Navigation System"]
+  },
+  {
+    id: 8,
+    name: "Audi A6 Avant",
+    brand: "Audi",
+    price: 85000,
+    year: 2023,
+    type: "Wagon",
+    mileage: 10000,
+    description: "Luxury wagon offering sporty performance with extended cargo space.",
+    image: "assets/images/aud.jpg",
+    engine: "3.0L Turbo V6",
+    transmission: "Automatic",
+    fuelType: "Petrol",
+    horsepower: 350,
+    features: ["Panoramic Roof", "Adaptive Cruise", "Premium Audio"]
+  },
+  {
+    id: 9,
+    name: "Porsche 911 Carrera",
+    brand: "Porsche",
+    price: 150000,
+    year: 2024,
+    type: "Sports Car",
+    mileage: 2000,
+    description: "Iconic sports car with high performance and sleek design.",
+    image: "assets/images/pp.jpg",
+    engine: "3.0L Twin-Turbo Flat-6",
+    transmission: "Automatic",
+    fuelType: "Petrol",
+    horsepower: 443,
+    features: ["Sport Chrono Package", "Adaptive Suspension", "Bose Audio"]
+  }
+];
+
+  ;
+}
+function loadFeaturedVehicles() {
+    const featured = [
+        {
+            id: 1,
+            name: "Tesla Model S",
+            brand: "Tesla",
+            price: 120000,
+            image: "assets/images/x.jpg"
+        },
+        {
+            id: 2,
+            name: "BMW X7",
+            brand: "BMW",
+            price: 98000,
+            image: "assets/images/bmw.jpg"
+        },
+        {
+            id: 3,
+            name: "Audi A6 Avant",
+            brand: "Audi",
+            price: 85000,
+            image: "assets/images/aud.jpg"
+        }
+    ];
+
+    const container = document.getElementById("featuredVehicles");
+    if (!container) return;
+
+    container.innerHTML = featured.map(v => `
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100 hover-effect">
+                <img src="${v.image}" class="card-img-top" alt="${v.name}">
+                <div class="card-body text-center">
+                    <h5 class="card-title">${v.name}</h5>
+                    <p class="card-text text-muted">${v.brand}</p>
+                    <p class="card-text fw-bold">$${v.price.toLocaleString()}</p>
+                    <button class="btn btn-primary btn-sm me-2" onclick='addToCompare(${JSON.stringify(v).replace(/"/g,"&quot;")})'>
+                        <i class="bi bi-clipboard2-plus"></i> Compare
+                    </button>
+                    <button class="btn btn-outline-danger btn-sm" onclick='saveToWishlist(${JSON.stringify(v).replace(/"/g,"&quot;")})'>
+                        <i class="bi bi-heart"></i> Wishlist
+                    </button>
+                </div>
+            </div>
+        </div>
+    `).join("");
+}
+
+
+// === WISHLIST ===
+function getWishlist() { return JSON.parse(localStorage.getItem("wishlist")) || []; }
+function updateWishlistCount() { document.querySelectorAll("#wishlistCount").forEach(el => el.textContent = getWishlist().length); }
+function isInWishlist(id) { return getWishlist().some(v => v.id === id); }
 
 function saveToWishlist(vehicle) {
-  const wishlist = getWishlist();
-  if (!wishlist.find(item => item.id === vehicle.id)) {
-      wishlist.push(vehicle);
-      localStorage.setItem('wishlist', JSON.stringify(wishlist));
-      updateWishlistCount();
-      showToast(`${vehicle.name} added to wishlist!`, 'success');
-      return true;
-  } else {
-      showToast(`${vehicle.name} is already in your wishlist.`, 'info');
-      return false;
-  }
+  const list = getWishlist();
+  if (!list.find(v => v.id === vehicle.id)) {
+    list.push(vehicle);
+    localStorage.setItem("wishlist", JSON.stringify(list));
+    updateWishlistCount();
+    showToast(`${vehicle.name} added to wishlist!`, "success");
+    if (window.vehiclesPage) window.vehiclesPage.render();
+  } else removeFromWishlist(vehicle.id);
 }
 
-function removeFromWishlist(vehicleId) {
-  let wishlist = getWishlist();
-  wishlist = wishlist.filter(item => item.id !== vehicleId);
-  localStorage.setItem('wishlist', JSON.stringify(wishlist));
+function removeFromWishlist(id) {
+  const list = getWishlist().filter(v => v.id !== id);
+  localStorage.setItem("wishlist", JSON.stringify(list));
   updateWishlistCount();
-  showToast('Vehicle removed from wishlist.', 'info');
-  return wishlist;
-}
-
-function updateWishlistCount() {
-  const countElements = document.querySelectorAll('#wishlistCount');
-  const count = getWishlist().length;
-  countElements.forEach(el => {
-      el.textContent = count;
-  });
-}
-
-function isInWishlist(vehicleId) {
-  return getWishlist().some(item => item.id === vehicleId);
-}
-
-// === COMPARE FUNCTIONALITY ===
-function getCompareList() {
-  return JSON.parse(localStorage.getItem('compare')) || [];
-}
-
-function addToCompare(vehicle) {
-  const compareList = getCompareList();
-  if (compareList.length >= 3) {
-      showToast('Maximum 3 vehicles can be compared at once.', 'warning');
-      return false;
-  }
-  if (!compareList.find(item => item.id === vehicle.id)) {
-      compareList.push(vehicle);
-      localStorage.setItem('compare', JSON.stringify(compareList));
-      showToast(`${vehicle.name} added to compare!`, 'success');
-      return true;
-  } else {
-      showToast(`${vehicle.name} is already in comparison.`, 'info');
-      return false;
-  }
-}
-
-function removeFromCompare(vehicleId) {
-  let compareList = getCompareList();
-  compareList = compareList.filter(item => item.id !== vehicleId);
-  localStorage.setItem('compare', JSON.stringify(compareList));
-  showToast('Vehicle removed from comparison.', 'info');
-  return compareList;
-}
-
-// === TOAST NOTIFICATIONS ===
-function showToast(message, type = 'info') {
-  // Create toast container if it doesn't exist
-  if (!document.getElementById('toastContainer')) {
-      const container = document.createElement('div');
-      container.id = 'toastContainer';
-      container.className = 'toast-container position-fixed top-0 end-0 p-3';
-      document.body.appendChild(container);
-  }
-
-  const toastId = 'toast-' + Date.now();
-  const toast = document.createElement('div');
-  toast.id = toastId;
-  toast.className = `toast align-items-center text-bg-${type} border-0`;
-  toast.setAttribute('role', 'alert');
-  toast.setAttribute('aria-live', 'assertive');
-  toast.setAttribute('aria-atomic', 'true');
-  toast.innerHTML = `
-      <div class="d-flex">
-          <div class="toast-body">${message}</div>
-          <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
-      </div>
-  `;
-  
-  document.getElementById('toastContainer').appendChild(toast);
-  const bsToast = new bootstrap.Toast(toast, { delay: 3000 });
-  bsToast.show();
-  
-  // Remove toast from DOM after it's hidden
-  toast.addEventListener('hidden.bs.toast', () => {
-      toast.remove();
-  });
-}
-
-// === VEHICLE FILTERING AND SORTING ===
-function filterVehicles(vehicles, filters) {
-  const { search, type, brand, maxPrice, sortBy } = filters;
-  let filtered = vehicles.filter(vehicle => {
-      const matchesSearch = !search || 
-          vehicle.name.toLowerCase().includes(search.toLowerCase()) || 
-          vehicle.brand.toLowerCase().includes(search.toLowerCase()) ||
-          vehicle.description.toLowerCase().includes(search.toLowerCase());
-      const matchesType = !type || vehicle.type === type;
-      const matchesBrand = !brand || vehicle.brand === brand;
-      const matchesPrice = !maxPrice || vehicle.price <= maxPrice;
-      return matchesSearch && matchesType && matchesBrand && matchesPrice;
-  });
-
-  // Sorting
-  switch (sortBy) {
-      case 'price-low':
-          filtered.sort((a, b) => a.price - b.price);
-          break;
-      case 'price-high':
-          filtered.sort((a, b) => b.price - a.price);
-          break;
-      case 'year-new':
-          filtered.sort((a, b) => b.year - a.year);
-          break;
-      case 'year-old':
-          filtered.sort((a, b) => a.year - b.year);
-          break;
-      case 'name':
-      default:
-          filtered.sort((a, b) => a.name.localeCompare(b.name));
-          break;
-  }
-
-  return filtered;
-}
-
-// === FORM VALIDATION ===
-function validateContactForm(formData) {
-  const errors = {};
-  if (!formData.name.trim()) errors.name = 'Name is required';
-  if (!formData.email.trim()) errors.email = 'Email is required';
-  else if (!/\S+@\S+\.\S+/.test(formData.email)) errors.email = 'Email is invalid';
-  if (!formData.message.trim()) errors.message = 'Message is required';
-  return errors;
-}
-
-// === LOAD VEHICLES FROM JSON ===
-async function loadVehiclesData() {
-  try {
-      const response = await fetch('data/cars.json');
-      if (!response.ok) throw new Error('Failed to load vehicles data');
-      return await response.json();
-  } catch (error) {
-      console.error('Error loading vehicles:', error);
-      showToast('Error loading vehicles. Please try again later.', 'danger');
-      return [];
-  }
-}
-
-// === FORMAT PRICE ===
-function formatPrice(price) {
-  return new Intl.NumberFormat('en-US', {
-      style: 'currency',
-      currency: 'USD',
-      maximumFractionDigits: 0
-  }).format(price);
-}
-
-// === TYPEWRITER EFFECT ===
-function initializeTypewriter() {
-  const typewriterText = document.getElementById('typewriter-text');
-  if (typewriterText) {
-      const texts = [
-          "Premium Automotive Excellence",
-          "Luxury Redefined",
-          "Your Dream Car Awaits",
-          "Elite Driving Experience"
-      ];
-      
-      let currentText = 0;
-      let currentChar = 0;
-      let isDeleting = false;
-      let typeSpeed = 100;
-      
-      function type() {
-          const fullText = texts[currentText];
-          
-          if (isDeleting) {
-              typewriterText.textContent = fullText.substring(0, currentChar - 1);
-              currentChar--;
-              typeSpeed = 50;
-          } else {
-              typewriterText.textContent = fullText.substring(0, currentChar + 1);
-              currentChar++;
-              typeSpeed = 100;
-          }
-          
-          if (!isDeleting && currentChar === fullText.length) {
-              typeSpeed = 2000;
-              isDeleting = true;
-          } else if (isDeleting && currentChar === 0) {
-              isDeleting = false;
-              currentText = (currentText + 1) % texts.length;
-              typeSpeed = 500;
-          }
-          
-          setTimeout(type, typeSpeed);
-      }
-      
-      type();
-  }
-}
-
-// === PAGE SPECIFIC INITIALIZATION ===
-function initializePageSpecificFunctions() {
-  const currentPage = document.body.getAttribute('data-page');
-  
-  switch(currentPage) {
-      case 'home':
-          initializeHomePage();
-          break;
-      case 'vehicles':
-          initializeVehiclesPage();
-          break;
-      case 'services':
-          initializeServicesPage();
-          break;
-      case 'contact':
-          initializeContactPage();
-          break;
-      case 'wishlist':
-          initializeWishlistPage();
-          break;
-      case 'compare':
-          initializeComparePage();
-          break;
-  }
-}
-// Initialize vehicles page when on vehicles page
-if (document.body.getAttribute('data-page') === 'vehicles') {
-  document.addEventListener('DOMContentLoaded', function() {
-      window.vehiclesPage = new VehiclesPage();
-  });
-}
-
-function initializeHomePage() {
-  // Home page specific initialization
-  console.log('Initializing home page...');
-}
-
-function initializeVehiclesPage() {
-  // Vehicles page specific initialization
-  if (typeof VehiclesPage !== 'undefined') {
-      window.vehiclesPage = new VehiclesPage();
-  }
-}
-
-function initializeServicesPage() {
-  // Services page specific initialization
-  initializeServiceAccordions();
-  initializeServiceCounters();
-}
-
-function initializeContactPage() {
-  // Contact page specific initialization
-  initializeContactForm();
-}
-
-function initializeWishlistPage() {
-  // Wishlist page specific initialization
+  showToast("Vehicle removed from wishlist.", "info");
+  if (window.vehiclesPage) window.vehiclesPage.render();
   loadWishlistItems();
 }
 
-function initializeComparePage() {
-  // Compare page specific initialization
+// === COMPARE ===
+function getCompareList() { return JSON.parse(localStorage.getItem("compare")) || []; }
+
+function addToCompare(vehicle) {
+  const list = getCompareList();
+  if (list.length >= 3) return showToast("Maximum 3 vehicles allowed.", "warning");
+  if (!list.find(v => v.id === vehicle.id)) {
+    list.push(vehicle);
+    localStorage.setItem("compare", JSON.stringify(list));
+    showToast(`${vehicle.name} added to compare!`, "success");
+    setTimeout(() => window.location.href = "compare.html", 500);
+  } else showToast(`${vehicle.name} already in comparison.`, "info");
+}
+
+function removeFromCompare(id) {
+  const list = getCompareList().filter(v => v.id !== id);
+  localStorage.setItem("compare", JSON.stringify(list));
+  showToast("Vehicle removed from comparison.", "info");
   loadComparisonItems();
 }
 
-// === SERVICE PAGE FUNCTIONS ===
-function initializeServiceAccordions() {
-  const accordions = document.querySelectorAll('.accordion-button');
-  accordions.forEach(accordion => {
-      accordion.addEventListener('click', function() {
-          this.classList.toggle('active');
-      });
-  });
-}
-
-function initializeServiceCounters() {
-  const counters = document.querySelectorAll('.stat-number');
-  counters.forEach(counter => {
-      const target = parseInt(counter.getAttribute('data-target'));
-      animateCounter(counter, target);
-  });
-}
-
-function animateCounter(element, target, duration = 2000) {
-  let start = 0;
-  const increment = target / (duration / 16);
-  
-  const updateCount = () => {
-      start += increment;
-      if (start < target) {
-          element.textContent = Math.ceil(start);
-          requestAnimationFrame(updateCount);
-      } else {
-          element.textContent = target;
-      }
-  };
-  
-  updateCount();
-}
-
-// === CONTACT PAGE FUNCTIONS ===
-function initializeContactForm() {
-  const contactForm = document.getElementById('contactForm');
-  if (contactForm) {
-      contactForm.addEventListener('submit', function(e) {
-          e.preventDefault();
-          
-          const formData = {
-              name: document.getElementById('name').value,
-              email: document.getElementById('email').value,
-              message: document.getElementById('message').value
-          };
-          
-          const errors = validateContactForm(formData);
-          
-          if (Object.keys(errors).length === 0) {
-              // Form is valid, show success message
-              showToast('Message sent successfully! We will contact you soon.', 'success');
-              contactForm.reset();
-          } else {
-              // Show validation errors
-              Object.keys(errors).forEach(field => {
-                  showToast(errors[field], 'warning');
-              });
-          }
-      });
+// === TOASTS ===
+function showToast(message, type = "info") {
+  if (!document.getElementById("toastContainer")) {
+    const container = document.createElement("div");
+    container.id = "toastContainer";
+    container.className = "toast-container position-fixed top-0 end-0 p-3";
+    document.body.appendChild(container);
   }
+
+  const toast = document.createElement("div");
+  toast.className = `toast text-bg-${type} border-0`;
+  toast.innerHTML = `<div class="d-flex">
+    <div class="toast-body">${message}</div>
+    <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+  </div>`;
+  
+  document.getElementById("toastContainer").appendChild(toast);
+  const bsToast = new bootstrap.Toast(toast, { delay: 3000 });
+  bsToast.show();
+  toast.addEventListener("hidden.bs.toast", () => toast.remove());
 }
 
-// === WISHLIST PAGE FUNCTIONS ===
+// === PRICE FORMAT ===
+function formatPrice(price) {
+  return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(price);
+}
+
+// === TYPEWRITER ===
+function initializeTypewriter() {
+  const el = document.getElementById("typewriter-text");
+  if (!el) return;
+  const texts = ["Premium Automotive Excellence","Luxury Redefined","Your Dream Car Awaits","Elite Driving Experience"];
+  let i = 0, j = 0, deleting = false;
+
+  function type() {
+    const full = texts[i];
+    el.textContent = deleting ? full.substring(0,j--) : full.substring(0,j++);
+    if (!deleting && j === full.length) { deleting = true; setTimeout(type, 2000); return; }
+    if (deleting && j === 0) { deleting = false; i = (i + 1) % texts.length; }
+    setTimeout(type, deleting ? 50 : 100);
+  }
+
+  type();
+}
+
+// === PAGE SPECIFIC FUNCTIONS ===
+function initializePageFunctions() {
+  const page = document.body.dataset.page;
+  if (page === "vehicles") window.vehiclesPage = new VehiclesPage();
+  if (page === "wishlist") loadWishlistItems();
+  if (page === "compare") loadComparisonItems();
+}
+
+// === WISHLIST PAGE ===
 function loadWishlistItems() {
-  const wishlist = getWishlist();
-  const container = document.getElementById('wishlistContainer');
-  
-  if (wishlist.length === 0) {
-      container.innerHTML = `
-          <div class="text-center py-5">
-              <i class="bi bi-heart display-1 text-muted"></i>
-              <h3>Your wishlist is empty</h3>
-              <p class="text-muted">Start adding vehicles to your wishlist!</p>
-              <a href="vehicles.html" class="btn btn-primary">Browse Vehicles</a>
-          </div>
-      `;
-      return;
+  const list = getWishlist();
+  const container = document.getElementById("wishlistContainer");
+  if (!container) return;
+  if (!list.length) {
+    container.innerHTML = `<div class="text-center py-5">
+      <i class="bi bi-heart display-1 text-muted"></i>
+      <h3>Your wishlist is empty</h3>
+      <a href="vehicles.html" class="btn btn-primary mt-3">Browse Vehicles</a>
+    </div>`;
+    return;
   }
-  
-  container.innerHTML = wishlist.map(vehicle => `
-      <div class="col-md-6 col-lg-4 mb-4">
-          <div class="vehicle-card">
-              <div class="vehicle-gallery">
-                  <img src="${vehicle.image}" alt="${vehicle.name}">
-                  <div class="vehicle-badge">WISHLIST</div>
-              </div>
-              <div class="card-body">
-                  <h5>${vehicle.name}</h5>
-                  <h6 class="text-muted">${vehicle.brand}</h6>
-                  <h4 class="text-primary">${formatPrice(vehicle.price)}</h4>
-                  <button class="btn btn-danger btn-sm mt-2" onclick="removeFromWishlist(${vehicle.id})">
-                      <i class="bi bi-trash"></i> Remove
-                  </button>
-              </div>
-          </div>
+
+  container.innerHTML = list.map(v => `
+    <div class="col-md-6 col-lg-4 mb-4">
+      <div class="vehicle-card">
+        <div class="vehicle-gallery"><img src="${v.image}" alt="${v.name}">
+          <div class="vehicle-badge">WISHLIST</div>
+        </div>
+        <div class="card-body">
+          <h5>${v.name}</h5><h6>${v.brand}</h6><h4>${formatPrice(v.price)}</h4>
+          <button class="btn btn-danger btn-sm mt-2" onclick="removeFromWishlist(${v.id})">
+            <i class="bi bi-trash"></i> Remove
+          </button>
+        </div>
       </div>
-  `).join('');
+    </div>
+  `).join("");
 }
 
-// === COMPARE PAGE FUNCTIONS ===
+// === COMPARE PAGE ===
 function loadComparisonItems() {
-  const compareList = getCompareList();
-  const container = document.getElementById('compareContainer');
-  
-  if (compareList.length === 0) {
-      container.innerHTML = `
-          <div class="text-center py-5">
-              <i class="bi bi-clipboard2-data display-1 text-muted"></i>
-              <h3>No vehicles to compare</h3>
-              <p class="text-muted">Add vehicles to compare from the inventory page.</p>
-              <a href="vehicles.html" class="btn btn-primary">Browse Vehicles</a>
-          </div>
-      `;
-      return;
+  const list = getCompareList();
+  const container = document.getElementById("compareContainer");
+  if (!container) return;
+
+  if (!list.length) {
+    container.innerHTML = `<div class="text-center py-5">
+      <i class="bi bi-clipboard2-data display-1 text-muted"></i>
+      <h3>No vehicles to compare</h3>
+      <a href="vehicles.html" class="btn btn-primary mt-3">Browse Vehicles</a>
+    </div>`;
+    return;
   }
-  
-  // Create comparison table
-  container.innerHTML = `
-      <div class="table-responsive">
-          <table class="table table-bordered">
-              <thead>
-                  <tr>
-                      <th>Specification</th>
-                      ${compareList.map(vehicle => `<th>${vehicle.name}</th>`).join('')}
-                  </tr>
-              </thead>
-              <tbody>
-                  <tr><td>Brand</td>${compareList.map(v => `<td>${v.brand}</td>`).join('')}</tr>
-                  <tr><td>Price</td>${compareList.map(v => `<td>${formatPrice(v.price)}</td>`).join('')}</tr>
-                  <tr><td>Year</td>${compareList.map(v => `<td>${v.year}</td>`).join('')}</tr>
-                  <tr><td>Engine</td>${compareList.map(v => `<td>${v.engine}</td>`).join('')}</tr>
-                  <tr><td>Horsepower</td>${compareList.map(v => `<td>${v.horsepower} HP</td>`).join('')}</tr>
-              </tbody>
-          </table>
-      </div>
+
+  const table = `
+    <div class="table-responsive">
+      <table class="table table-bordered text-center">
+        <thead>
+          <tr><th>Specification</th>${list.map(v => `<th>${v.name}</th>`).join("")}</tr>
+        </thead>
+        <tbody>
+          <tr><td>Brand</td>${list.map(v => `<td>${v.brand}</td>`).join("")}</tr>
+          <tr><td>Price</td>${list.map(v => `<td>${formatPrice(v.price)}</td>`).join("")}</tr>
+          <tr><td>Year</td>${list.map(v => `<td>${v.year}</td>`).join("")}</tr>
+          <tr><td>Engine</td>${list.map(v => `<td>${v.engine}</td>`).join("")}</tr>
+          <tr><td>Horsepower</td>${list.map(v => `<td>${v.horsepower} HP</td>`).join("")}</tr>
+        </tbody>
+      </table>
+    </div>
   `;
+
+  container.innerHTML = table;
 }
 
-// === GLOBAL EVENT LISTENERS ===
-document.addEventListener('DOMContentLoaded', function() {
-  // Theme toggle
-  const themeToggle = document.getElementById('themeToggle');
-  if (themeToggle) {
-      themeToggle.addEventListener('click', toggleTheme);
-  }
-  
-  // Initialize tooltips
-  const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
-  tooltipTriggerList.map(function (tooltipTriggerEl) {
-      return new bootstrap.Tooltip(tooltipTriggerEl);
-  });
-});
-
-// === EXPORT FUNCTIONS FOR GLOBAL USE ===
-window.App = {
-  toggleTheme,
-  getWishlist,
-  saveToWishlist,
-  removeFromWishlist,
-  isInWishlist,
-  addToCompare,
-  getCompareList,
-  removeFromCompare,
-  showToast,
-  filterVehicles,
-  validateContactForm,
-  loadVehiclesData,
-  formatPrice,
-  initializeTypewriter
-};
-
-// === VEHICLES PAGE CLASS ===
+// === VEHICLES PAGE ===
 class VehiclesPage {
   constructor() {
-      this.vehicles = [];
-      this.filteredVehicles = [];
-      this.currentFilters = {
-          search: '',
-          price: 200000,
-          types: [],
-          brands: [],
-          year: ''
-      };
-      this.currentView = 'grid';
-      this.init();
+    this.vehicles = [];
+    this.filtered = [];
+    this.filters = { search: "", price: 200000, types: [], brands: [], year: "" };
+    this.view = "grid";
+    this.init();
   }
 
   async init() {
-      await this.loadVehicles();
-      this.setupEventListeners();
-      this.renderVehicles();
-      this.updateResultsCount();
+    this.vehicles = await loadVehiclesData();
+    this.filtered = [...this.vehicles];
+    this.setupListeners();
+    this.render();
   }
 
-  async loadVehicles() {
-      try {
-          this.vehicles = await loadVehiclesData();
-          this.filteredVehicles = [...this.vehicles];
-      } catch (error) {
-          console.error('Error loading vehicles:', error);
-      }
+  setupListeners() {
+    const searchInput = document.getElementById("searchInput");
+    if (searchInput) searchInput.addEventListener("input", e => { this.filters.search = e.target.value.toLowerCase(); this.applyFilters(); });
+
+    const priceRange = document.getElementById("priceRange");
+    const priceVal = document.getElementById("priceValue");
+    if (priceRange && priceVal) priceRange.addEventListener("input", e => {
+      this.filters.price = +e.target.value;
+      priceVal.textContent = `$${this.filters.price.toLocaleString()}`;
+      this.applyFilters();
+    });
   }
 
-  setupEventListeners() {
-      // Search input
-      document.getElementById('searchInput').addEventListener('input', (e) => {
-          this.currentFilters.search = e.target.value.toLowerCase();
-          this.filterVehicles();
-      });
-
-      // Price range
-      const priceRange = document.getElementById('priceRange');
-      const priceValue = document.getElementById('priceValue');
-      
-      priceRange.addEventListener('input', (e) => {
-          this.currentFilters.price = parseInt(e.target.value);
-          priceValue.textContent = `$${this.currentFilters.price.toLocaleString()}`;
-          this.filterVehicles();
-      });
-
-      // Type and brand filters
-      document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
-          checkbox.addEventListener('change', (e) => {
-              const value = e.target.value;
-              const filterType = e.target.name;
-              
-              if (e.target.checked) {
-                  this.currentFilters[filterType + 's'].push(value);
-              } else {
-                  this.currentFilters[filterType + 's'] = this.currentFilters[filterType + 's'].filter(item => item !== value);
-              }
-              
-              this.filterVehicles();
-          });
-      });
-
-      // Year filter
-      document.getElementById('yearFilter').addEventListener('change', (e) => {
-          this.currentFilters.year = e.target.value;
-          this.filterVehicles();
-      });
-
-      // View toggle
-      document.getElementById('gridViewBtn').addEventListener('click', () => this.setView('grid'));
-      document.getElementById('listViewBtn').addEventListener('click', () => this.setView('list'));
-
-      // Reset filters
-      document.getElementById('resetFilters').addEventListener('click', () => this.resetFilters());
-      document.getElementById('resetFiltersBtn').addEventListener('click', () => this.resetFilters());
+  applyFilters() {
+    this.filtered = this.vehicles.filter(v => {
+      const matchesSearch = v.name.toLowerCase().includes(this.filters.search) || v.brand.toLowerCase().includes(this.filters.search);
+      const matchesPrice = v.price <= this.filters.price;
+      return matchesSearch && matchesPrice;
+    });
+    this.render();
   }
 
-  filterVehicles() {
-      this.filteredVehicles = this.vehicles.filter(vehicle => {
-          const matchesSearch = !this.currentFilters.search || 
-              vehicle.name.toLowerCase().includes(this.currentFilters.search) ||
-              vehicle.brand.toLowerCase().includes(this.currentFilters.search);
+  render() {
+    const container = document.getElementById("vehiclesContainer");
+    if (!container) return;
 
-          const matchesPrice = vehicle.price <= this.currentFilters.price;
-          const matchesTypes = this.currentFilters.types.length === 0 || this.currentFilters.types.includes(vehicle.type);
-          const matchesBrands = this.currentFilters.brands.length === 0 || this.currentFilters.brands.includes(vehicle.brand);
-          const matchesYear = !this.currentFilters.year || vehicle.year.toString() === this.currentFilters.year;
+    if (!this.filtered.length) { container.innerHTML = "<p class='text-center py-5'>No vehicles found</p>"; return; }
 
-          return matchesSearch && matchesPrice && matchesTypes && matchesBrands && matchesYear;
-      });
-
-      this.renderVehicles();
-      this.updateResultsCount();
-  }
-
-  setView(view) {
-      this.currentView = view;
-      const container = document.getElementById('vehiclesContainer');
-      container.className = `row ${view}-view`;
-      this.renderVehicles();
-  }
-
-  renderVehicles() {
-      const container = document.getElementById('vehiclesContainer');
-      
-      if (this.filteredVehicles.length === 0) {
-          document.getElementById('noResults').classList.remove('d-none');
-          container.innerHTML = '';
-          return;
-      }
-
-      document.getElementById('noResults').classList.add('d-none');
-      
-      container.innerHTML = this.filteredVehicles.map(vehicle => `
-          <div class="col-md-${this.currentView === 'grid' ? '6' : '12'} mb-4">
-              <div class="vehicle-card">
-                  <div class="vehicle-gallery">
-                      <img src="${vehicle.image}" alt="${vehicle.name}">
-                      <div class="vehicle-badge">${vehicle.year === 2024 ? 'NEW' : 'PRE-OWNED'}</div>
-                  </div>
-                  <div class="card-body">
-                      <h5>${vehicle.name}</h5>
-                      <h6 class="text-muted">${vehicle.brand}</h6>
-                      <h4 class="text-primary">${formatPrice(vehicle.price)}</h4>
-                      <div class="vehicle-actions">
-                          <button class="btn btn-sm btn-primary me-2" onclick="vehiclesPage.showQuickView(${vehicle.id})">
-                              <i class="bi bi-eye"></i> View Details
-                          </button>
-                          <button class="btn btn-sm btn-outline-secondary me-2" onclick="addToCompare(${vehicle})">
-                              <i class="bi bi-clipboard2-plus"></i> Compare
-                          </button>
-                          <button class="btn btn-sm btn-outline-danger" onclick="${isInWishlist(vehicle.id) ? 
-                              `removeFromWishlist(${vehicle.id})` : 
-                              `saveToWishlist(${JSON.stringify(vehicle).replace(/"/g, '&quot;')})`}">
-                              <i class="bi bi-heart${isInWishlist(vehicle.id) ? '-fill' : ''}"></i> 
-                              ${isInWishlist(vehicle.id) ? 'Remove' : 'Wishlist'}
-                          </button>
-                      </div>
-                  </div>
-              </div>
+    container.innerHTML = this.filtered.map(v => `
+      <div class="col-md-6 col-lg-4 mb-4">
+        <div class="vehicle-card">
+          <div class="vehicle-gallery">
+            <img src="${v.image}" alt="${v.name}">
+            <div class="vehicle-badge">${v.year === 2024 ? "NEW" : "PRE-OWNED"}</div>
           </div>
-      `).join('');
+          <div class="card-body">
+            <h5>${v.name}</h5><h6>${v.brand}</h6>
+            <h4 class="price">${formatPrice(v.price)}</h4>
+            <div class="vehicle-actions">
+              <button class="btn btn-sm btn-primary me-2" onclick="vehiclesPage.showQuickView(${v.id})">
+                <i class="bi bi-eye"></i> View
+              </button>
+              <button class="btn btn-sm btn-outline-secondary me-2" onclick='addToCompare(${JSON.stringify(v).replace(/"/g,"&quot;")})'>
+                <i class="bi bi-clipboard2-plus"></i> Compare
+              </button>
+              <button class="btn btn-sm btn-outline-danger" onclick='${isInWishlist(v.id) ? `removeFromWishlist(${v.id})` : `saveToWishlist(${JSON.stringify(v).replace(/"/g,"&quot;")})` }'>
+                <i class="bi bi-heart${isInWishlist(v.id) ? "-fill" : ""}"></i> ${isInWishlist(v.id) ? "Remove" : "Wishlist"}
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    `).join("");
   }
 
-  showQuickView(vehicleId) {
-      const vehicle = this.vehicles.find(v => v.id === vehicleId);
-      if (!vehicle) return;
+  showQuickView(id) {
+    const vehicle = this.vehicles.find(v => v.id === id);
+    if (!vehicle) return;
 
-      // Populate quick view modal
-      const modal = new bootstrap.Modal(document.getElementById('quickViewModal'));
-      modal.show();
+    const modal = document.getElementById("quickViewModal");
+    modal.querySelector(".modal-title").textContent = vehicle.name;
+    modal.querySelector(".modal-body").innerHTML = `
+      <img src="${vehicle.image}" class="img-fluid mb-3">
+      <p>${vehicle.description}</p>
+      <ul>
+        <li>Brand: ${vehicle.brand}</li>
+        <li>Year: ${vehicle.year}</li>
+        <li>Price: ${formatPrice(vehicle.price)}</li>
+        <li>Engine: ${vehicle.engine}</li>
+        <li>Transmission: ${vehicle.transmission}</li>
+        <li>Fuel: ${vehicle.fuelType}</li>
+        <li>Horsepower: ${vehicle.horsepower} HP</li>
+        <li>Features: ${vehicle.features.join(", ")}</li>
+      </ul>
+    `;
+    new bootstrap.Modal(modal).show();
   }
-
-  updateResultsCount() {
-      const count = this.filteredVehicles.length;
-      const total = this.vehicles.length;
-      document.getElementById('resultsCount').textContent = 
-          `Showing ${count} of ${total} vehicle${total !== 1 ? 's' : ''}`;
-  }
-
-  resetFilters() {
-      document.getElementById('searchInput').value = '';
-      document.getElementById('priceRange').value = 200000;
-      document.getElementById('priceValue').textContent = '$200,000';
-      document.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
-      document.getElementById('yearFilter').value = '';
-      
-      this.currentFilters = {
-          search: '',
-          price: 200000,
-          types: [],
-          brands: [],
-          year: ''
-      };
-      
-      this.filterVehicles();
-      showToast('Filters reset successfully', 'success');
-  }
-}
-
-// Initialize vehicles page if on vehicles page
-if (document.body.getAttribute('data-page') === 'vehicles') {
-  document.addEventListener('DOMContentLoaded', function() {
-      window.vehiclesPage = new VehiclesPage();
-  });
 }

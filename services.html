@@ -7,665 +7,151 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/style.css">
-<script src="js/animations.js" defer></script>
+    <style>
+        body { font-family: 'Poppins', sans-serif; }
+        .service-card { transition: all 0.3s; border: none; box-shadow: 0 0.125rem 0.25rem rgba(0,0,0,0.075); }
+        .service-card:hover { transform: translateY(-5px); box-shadow: 0 1rem 3rem rgba(0,0,0,0.175); }
+        .service-icon-wrapper { width: 70px; height: 70px; margin: 0 auto 15px; background: #0d6efd; border-radius: 50%; display:flex; align-items:center; justify-content:center; }
+        .service-icon { font-size: 1.8rem; color: #fff; }
+        .stat-number { font-size: 2rem; font-weight: 700; }
+        .accordion-button:not(.collapsed) { background-color: #0d6efd; color:#fff; }
+    </style>
 </head>
 <body>
-    <!-- Navigation -->
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
-        <div class="container">
-            <a class="navbar-brand" href="index.html">
-                <i class="bi bi-lightning-charge-fill me-2"></i><strong>AutoElite</strong> Motors
-            </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
-                    <li class="nav-item"><a class="nav-link" href="vehicles.html">Vehicles</a></li>
-                    <li class="nav-item"><a class="nav-link active" href="services.html">Services</a></li>
-                    <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
-                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
-                    <li class="nav-item"><a class="nav-link" href="wishlist.html"><i class="bi bi-heart-fill"></i> <span id="wishlistCount" class="badge bg-primary">0</span></a></li>
-                </ul>
-                <button id="themeToggle" class="btn btn-outline-light ms-2"><i class="bi bi-moon-stars"></i></button>
-            </div>
-        </div>
-    </nav>
 
-    <!-- Page Header -->
-    <header class="page-header py-5 mt-5 bg-primary text-white">
-        <div class="container">
-            <div class="row">
-                <div class="col-12 text-center">
-                    <h1>Our Premium Services</h1>
-                    <p class="lead">Comprehensive automotive solutions for every need</p>
-                </div>
-            </div>
-        </div>
-    </header>
-
-    <!-- Services Section -->
-    <section class="py-5">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-4 col-md-6 mb-4">
-                    <div class="card h-100 service-card">
-                        <div class="card-body text-center">
-                            <div class="service-icon-wrapper mb-3">
-                                <i class="bi bi-cash-coin service-icon"></i>
-                            </div>
-                            <h3 class="card-title">Vehicle Financing</h3>
-                            <p class="card-text">Flexible financing options tailored to your budget with competitive interest rates and quick approval.</p>
-                            <div class="service-features">
-                                <ul class="text-start">
-                                    <li><i class="bi bi-check-circle text-success me-2"></i>Low monthly payments</li>
-                                    <li><i class="bi bi-check-circle text-success me-2"></i>Extended warranty options</li>
-                                    <li><i class="bi bi-check-circle text-success me-2"></i>Gap protection available</li>
-                                    <li><i class="bi bi-check-circle text-success me-2"></i>Quick approval process</li>
-                                    <li><i class="bi bi-check-circle text-success me-2"></i>Competitive interest rates</li>
-                                </ul>
-                            </div>
-                            <div class="service-cta mt-3">
-                                <button class="btn btn-primary me-2" data-bs-toggle="modal" data-bs-target="#financingModal">
-                                    <i class="bi bi-info-circle me-1"></i>Learn More
-                                </button>
-                                <button class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#quoteModal" data-service="Financing">
-                                    <i class="bi bi-chat-quote me-1"></i>Get Quote
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-lg-4 col-md-6 mb-4">
-                    <div class="card h-100 service-card">
-                        <div class="card-body text-center">
-                            <div class="service-icon-wrapper mb-3">
-                                <i class="bi bi-shield-check service-icon"></i>
-                            </div>
-                            <h3 class="card-title">Insurance Services</h3>
-                            <p class="card-text">Comprehensive insurance coverage from trusted providers to protect your investment on the road.</p>
-                            <div class="service-features">
-                                <ul class="text-start">
-                                    <li><i class="bi bi-check-circle text-success me-2"></i>Full comprehensive coverage</li>
-                                    <li><i class="bi bi-check-circle text-success me-2"></i>Multi-policy discounts</li>
-                                    <li><i class="bi bi-check-circle text-success me-2"></i>24/7 claims support</li>
-                                    <li><i class="bi bi-check-circle text-success me-2"></i>Roadside assistance</li>
-                                    <li><i class="bi bi-check-circle text-success me-2"></i>Flexible payment options</li>
-                                </ul>
-                            </div>
-                            <div class="service-cta mt-3">
-                                <button class="btn btn-primary me-2" data-bs-toggle="modal" data-bs-target="#insuranceModal">
-                                    <i class="bi bi-info-circle me-1"></i>Learn More
-                                </button>
-                                <button class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#quoteModal" data-service="Insurance">
-                                    <i class="bi bi-chat-quote me-1"></i>Get Quote
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-lg-4 col-md-6 mb-4">
-                    <div class="card h-100 service-card">
-                        <div class="card-body text-center">
-                            <div class="service-icon-wrapper mb-3">
-                                <i class="bi bi-tools service-icon"></i>
-                            </div>
-                            <h3 class="card-title">Maintenance & Repair</h3>
-                            <p class="card-text">Expert servicing by certified technicians using genuine parts to keep your vehicle performing optimally.</p>
-                            <div class="service-features">
-                                <ul class="text-start">
-                                    <li><i class="bi bi-check-circle text-success me-2"></i>Factory-trained technicians</li>
-                                    <li><i class="bi bi-check-circle text-success me-2"></i>Genuine parts guarantee</li>
-                                    <li><i class="bi bi-check-circle text-success me-2"></i>Service package discounts</li>
-                                    <li><i class="bi bi-check-circle text-success me-2"></i>12-month warranty on repairs</li>
-                                    <li><i class="bi bi-check-circle text-success me-2"></i>Courtesy vehicle available</li>
-                                </ul>
-                            </div>
-                            <div class="service-cta mt-3">
-                                <button class="btn btn-primary me-2" data-bs-toggle="modal" data-bs-target="#maintenanceModal">
-                                    <i class="bi bi-info-circle me-1"></i>Learn More
-                                </button>
-                                <button class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#bookingModal" data-service="Maintenance">
-                                    <i class="bi bi-calendar-check me-1"></i>Book Service
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Additional Services -->
-                <div class="col-lg-4 col-md-6 mb-4">
-                    <div class="card h-100 service-card">
-                        <div class="card-body text-center">
-                            <div class="service-icon-wrapper mb-3">
-                                <i class="bi bi-arrow-left-right service-icon"></i>
-                            </div>
-                            <h3 class="card-title">Trade-In Services</h3>
-                            <p class="card-text">Get the best value for your current vehicle when upgrading to your next premium automobile.</p>
-                            <div class="service-features">
-                                <ul class="text-start">
-                                    <li><i class="bi bi-check-circle text-success me-2"></i>Free vehicle valuation</li>
-                                    <li><i class="bi bi-check-circle text-success me-2"></i>Instant price guarantee</li>
-                                    <li><i class="bi bi-check-circle text-success me-2"></i>Seamless paperwork handling</li>
-                                    <li><i class="bi bi-check-circle text-success me-2"></i>Competitive market rates</li>
-                                </ul>
-                            </div>
-                            <div class="service-cta mt-3">
-                                <button class="btn btn-primary me-2" data-bs-toggle="modal" data-bs-target="#tradeinModal">
-                                    <i class="bi bi-info-circle me-1"></i>Learn More
-                                </button>
-                                <button class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#valuationModal">
-                                    <i class="bi bi-calculator me-1"></i>Get Valuation
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-lg-4 col-md-6 mb-4">
-                    <div class="card h-100 service-card">
-                        <div class="card-body text-center">
-                            <div class="service-icon-wrapper mb-3">
-                                <i class="bi bi-truck service-icon"></i>
-                            </div>
-                            <h3 class="card-title">Delivery & Logistics</h3>
-                            <p class="card-text">Nationwide delivery services to bring your chosen vehicle directly to your doorstep.</p>
-                            <div class="service-features">
-                                <ul class="text-start">
-                                    <li><i class="bi bi-check-circle text-success me-2"></i>Australia-wide delivery</li>
-                                    <li><i class="bi bi-check-circle text-success me-2"></i>White-glove service</li>
-                                    <li><i class="bi bi-check-circle text-success me-2"></i>Secure transportation</li>
-                                    <li><i class="bi bi-check-circle text-success me-2"></i>Flexible scheduling</li>
-                                </ul>
-                            </div>
-                            <div class="service-cta mt-3">
-                                <button class="btn btn-primary me-2" data-bs-toggle="modal" data-bs-target="#deliveryModal">
-                                    <i class="bi bi-info-circle me-1"></i>Learn More
-                                </button>
-                                <button class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#quoteModal" data-service="Delivery">
-                                    <i class="bi bi-geo-alt me-1"></i>Check Availability
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-lg-4 col-md-6 mb-4">
-                    <div class="card h-100 service-card">
-                        <div class="card-body text-center">
-                            <div class="service-icon-wrapper mb-3">
-                                <i class="bi bi-star service-icon"></i>
-                            </div>
-                            <h3 class="card-title">Premium Concierge</h3>
-                            <p class="card-text">Personalized assistance for all your automotive needs from our dedicated concierge team.</p>
-                            <div class="service-features">
-                                <ul class="text-start">
-                                    <li><i class="bi bi-check-circle text-success me-2"></i>24/7 support</li>
-                                    <li><i class="bi bi-check-circle text-success me-2"></i>Personal account manager</li>
-                                    <li><i class="bi bi-check-circle text-success me-2"></i>Priority scheduling</li>
-                                    <li><i class="bi bi-check-circle text-success me-2"></i>Customized solutions</li>
-                                </ul>
-                            </div>
-                            <div class="service-cta mt-3">
-                                <button class="btn btn-primary me-2" data-bs-toggle="modal" data-bs-target="#conciergeModal">
-                                    <i class="bi bi-info-circle me-1"></i>Learn More
-                                </button>
-                                <button class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#contactModal" data-service="Concierge">
-                                    <i class="bi bi-headset me-1"></i>Contact Concierge
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Statistics Section -->
-    <section class="py-5 bg-dark text-white">
-        <div class="container">
-            <div class="row text-center">
-                <div class="col-md-3 mb-4">
-                    <div class="stat-item">
-                        <i class="bi bi-people-fill stat-icon"></i>
-                        <h3 class="stat-number" data-target="5000">0</h3>
-                        <p class="stat-label">Satisfied Clients</p>
-                    </div>
-                </div>
-                <div class="col-md-3 mb-4">
-                    <div class="stat-item">
-                        <i class="bi bi-wrench stat-icon"></i>
-                        <h3 class="stat-number" data-target="12000">0</h3>
-                        <p class="stat-label">Services Completed</p>
-                    </div>
-                </div>
-                <div class="col-md-3 mb-4">
-                    <div class="stat-item">
-                        <i class="bi bi-award stat-icon"></i>
-                        <h3 class="stat-number" data-target="15">0</h3>
-                        <p class="stat-label">Years Experience</p>
-                    </div>
-                </div>
-                <div class="col-md-3 mb-4">
-                    <div class="stat-item">
-                        <i class="bi bi-check-circle-fill stat-icon"></i>
-                        <h3 class="stat-number" data-target="98">0</h3>
-                        <p class="stat-label">Client Satisfaction</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- FAQ Section -->
-    <section class="py-5 bg-light">
-        <div class="container">
-            <div class="row">
-                <div class="col-12 text-center mb-5">
-                    <h2>Frequently Asked Questions</h2>
-                    <p class="lead">Get answers to common questions about our services</p>
-                </div>
-            </div>
-            <div class="row justify-content-center">
-                <div class="col-lg-10">
-                    <div class="accordion" id="servicesAccordion">
-                        <div class="accordion-item">
-                            <h2 class="accordion-header">
-                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
-                                    What documents do I need for vehicle financing?
-                                </button>
-                            </h2>
-                            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#servicesAccordion">
-                                <div class="accordion-body">
-                                    You'll typically need proof of income (recent payslips or tax returns), identification (driver's license), proof of residence (utility bill or lease agreement), and insurance information. Our finance team will guide you through the specific requirements based on your individual situation and help you gather all necessary documentation.
-                                </div>
-                            </div>
-                        </div>
-                        <div class="accordion-item">
-                            <h2 class="accordion-header">
-                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
-                                    Do you offer extended warranties?
-                                </button>
-                            </h2>
-                            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#servicesAccordion">
-                                <div class="accordion-body">
-                                    Yes, we offer various extended warranty options that can provide coverage beyond the manufacturer's warranty period. These can be customized based on your driving needs and budget. Our extended warranties cover major components and systems, providing peace of mind and protection against unexpected repair costs.
-                                </div>
-                            </div>
-                        </div>
-                        <div class="accordion-item">
-                            <h2 class="accordion-header">
-                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
-                                    How often should I service my vehicle?
-                                </button>
-                            </h2>
-                            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#servicesAccordion">
-                                <div class="accordion-body">
-                                    We recommend following the manufacturer's service schedule, which is typically every 12 months or 15,000 kilometers, whichever comes first. However, this can vary based on your driving habits, vehicle age, and conditions. Our service advisors can create a personalized maintenance schedule for your specific vehicle and usage patterns.
-                                </div>
-                            </div>
-                        </div>
-                        <div class="accordion-item">
-                            <h2 class="accordion-header">
-                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
-                                    Can I get a trade-in valuation online?
-                                </button>
-                            </h2>
-                            <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#servicesAccordion">
-                                <div class="accordion-body">
-                                    Yes, you can get an instant online valuation through our website. Simply provide your vehicle's details including make, model, year, mileage, and condition. For a more accurate valuation, we recommend visiting our showroom for a physical inspection. Our online tool gives you a preliminary estimate that we'll honor for 7 days.
-                                </div>
-                            </div>
-                        </div>
-                        <div class="accordion-item">
-                            <h2 class="accordion-header">
-                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5">
-                                    What areas do you deliver to?
-                                </button>
-                            </h2>
-                            <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#servicesAccordion">
-                                <div class="accordion-body">
-                                    We offer Australia-wide delivery services. Delivery costs and timelines vary depending on your location. Metropolitan areas typically see delivery within 2-3 business days, while regional areas may take 5-7 business days. Contact our delivery team for a precise quote based on your specific location and requirements.
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Call to Action -->
-    <section class="py-5 bg-primary text-white">
-        <div class="container">
-            <div class="row align-items-center">
-                <div class="col-lg-8">
-                    <h2>Ready to Experience Premium Service?</h2>
-                    <p class="lead mb-0">Contact us today to discuss your needs and discover how we can help you.</p>
-                </div>
-                <div class="col-lg-4 text-lg-end">
-                    <a href="contact.html" class="btn btn-light btn-lg">
-                        <i class="bi bi-telephone me-2"></i>Contact Us
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="bg-dark text-light py-4">
-        <div class="container">
-            <div class="row">
-                <div class="col-md-4">
-                    <h5>AutoElite Motors</h5>
-                    <p>Your trusted partner for premium vehicles since 2008.</p>
-                </div>
-                <div class="col-md-4">
-                    <h5>Quick Links</h5>
-                    <ul class="list-unstyled">
-                        <li><a href="vehicles.html" class="text-light">Vehicles</a></li>
-                        <li><a href="services.html" class="text-light">Services</a></li>
-                        <li><a href="contact.html" class="text-light">Contact Us</a></li>
-                    </ul>
-                </div>
-                <div class="col-md-4">
-                    <h5>Contact</h5>
-                    <p><i class="bi bi-geo-alt"></i> 123 Luxury Lane, Melbourne</p>
-                    <p><i class="bi bi-phone"></i> (03) 1234 5678</p>
-                    <p><i class="bi bi-envelope"></i> info@autoelite.com</p>
-                </div>
-            </div>
-            <hr>
-            <p class="text-center mb-0">&copy; 2025 AutoElite Motors. TECH4200 Assessment Project.</p>
-        </div>
-    </footer>
-
-    <!-- Service Detail Modals -->
-    <div class="modal fade" id="financingModal" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog modal-lg">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Vehicle Financing Details</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    <h4>Flexible Financing Solutions</h4>
-                    <p>We offer comprehensive financing options tailored to your specific needs and budget. Our partnerships with leading financial institutions ensure you get the best rates and terms available.</p>
-                    
-                    <h5>Financing Options:</h5>
-                    <ul>
-                        <li><strong>Traditional Auto Loans:</strong> Fixed monthly payments over 3-7 years</li>
-                        <li><strong>Leasing:</strong> Lower monthly payments with option to purchase</li>
-                        <li><strong>Balloon Payments:</strong> Lower regular payments with larger final payment</li>
-                        <li><strong>Business Financing:</strong> Specialized solutions for business vehicles</li>
-                    </ul>
-                    
-                    <h5>Requirements:</h5>
-                    <ul>
-                        <li>Proof of income (payslips, tax returns)</li>
-                        <li>Valid driver's license</li>
-                        <li>Proof of residence</li>
-                        <li>Insurance information</li>
-                    </ul>
-                    
-                    <div class="alert alert-info">
-                        <i class="bi bi-info-circle"></i> <strong>Note:</strong> Approval subject to credit assessment. Rates vary based on credit history and loan term.
-                    </div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#quoteModal" data-service="Financing">
-                        Get Quote
-                    </button>
-                </div>
-            </div>
-        </div>
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="index.html"><i class="bi bi-lightning-charge-fill me-2"></i>AutoElite Motors</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="vehicles.html">Vehicles</a></li>
+        <li class="nav-item"><a class="nav-link active" href="services.html">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+      </ul>
     </div>
+  </div>
+</nav>
 
-    <div class="modal fade" id="insuranceModal" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog modal-lg">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Insurance Services Details</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    <h4>Comprehensive Insurance Coverage</h4>
-                    <p>Protect your investment with our comprehensive insurance solutions from trusted providers. We offer competitive rates and personalized coverage options.</p>
-                    
-                    <h5>Coverage Types:</h5>
-                    <ul>
-                        <li><strong>Comprehensive:</strong> Full coverage including theft, damage, and third party</li>
-                        <li><strong>Third Party:</strong> Covers damage to other vehicles and property</li>
-                        <li><strong>Third Party Fire & Theft:</strong> Additional coverage for fire and theft</li>
-                        <li><strong>Gap Insurance:</strong> Covers the difference between market value and loan amount</li>
-                    </ul>
-                    
-                    <h5>Additional Benefits:</h5>
-                    <ul>
-                        <li>24/7 claims assistance</li>
-                        <li>Emergency roadside support</li>
-                        <li>Courtesy vehicle during repairs</li>
-                        <li>Multi-policy discounts</li>
-                    </ul>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#quoteModal" data-service="Insurance">
-                        Get Quote
-                    </button>
-                </div>
-            </div>
-        </div>
+<!-- Header -->
+<header class="py-5 mt-5 bg-primary text-white text-center">
+    <div class="container">
+        <h1>Our Premium Services</h1>
+        <p class="lead">Comprehensive automotive solutions for every need</p>
     </div>
+</header>
 
-    <!-- Quote Modal -->
-    <div class="modal fade" id="quoteModal" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Request Quote</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    <form id="quoteForm">
-                        <input type="hidden" id="quoteService" name="service">
-                        <div class="mb-3">
-                            <label for="quoteName" class="form-label">Full Name *</label>
-                            <input type="text" class="form-control" id="quoteName" required>
-                        </div>
-                        <div class="mb-3">
-                            <label for="quoteEmail" class="form-label">Email *</label>
-                            <input type="email" class="form-control" id="quoteEmail" required>
-                        </div>
-                        <div class="mb-3">
-                            <label for="quotePhone" class="form-label">Phone *</label>
-                            <input type="tel" class="form-control" id="quotePhone" required>
-                        </div>
-                        <div class="mb-3">
-                            <label for="quoteMessage" class="form-label">Message</label>
-                            <textarea class="form-control" id="quoteMessage" rows="3" placeholder="Tell us about your requirements..."></textarea>
-                        </div>
-                    </form>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                    <button type="submit" form="quoteForm" class="btn btn-primary">Submit Request</button>
-                </div>
-            </div>
+<!-- Services -->
+<section class="py-5">
+  <div class="container">
+    <div class="row g-4">
+      <!-- Service Card -->
+      <div class="col-lg-4 col-md-6">
+        <div class="card service-card text-center p-3">
+          <div class="service-icon-wrapper"><i class="bi bi-cash-coin service-icon"></i></div>
+          <h5>Vehicle Financing</h5>
+          <p>Flexible financing options with quick approval.</p>
+          <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#financingModal">Learn More</button>
         </div>
+      </div>
+      <div class="col-lg-4 col-md-6">
+        <div class="card service-card text-center p-3">
+          <div class="service-icon-wrapper"><i class="bi bi-shield-check service-icon"></i></div>
+          <h5>Insurance Services</h5>
+          <p>Comprehensive coverage to protect your vehicle.</p>
+          <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#insuranceModal">Learn More</button>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6">
+        <div class="card service-card text-center p-3">
+          <div class="service-icon-wrapper"><i class="bi bi-tools service-icon"></i></div>
+          <h5>Maintenance & Repair</h5>
+          <p>Expert servicing using genuine parts.</p>
+          <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#maintenanceModal">Learn More</button>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6">
+        <div class="card service-card text-center p-3">
+          <div class="service-icon-wrapper"><i class="bi bi-arrow-left-right service-icon"></i></div>
+          <h5>Trade-In Services</h5>
+          <p>Get the best value when upgrading your vehicle.</p>
+          <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#tradeinModal">Learn More</button>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6">
+        <div class="card service-card text-center p-3">
+          <div class="service-icon-wrapper"><i class="bi bi-truck service-icon"></i></div>
+          <h5>Delivery & Logistics</h5>
+          <p>Nationwide delivery straight to your door.</p>
+          <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#deliveryModal">Learn More</button>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6">
+        <div class="card service-card text-center p-3">
+          <div class="service-icon-wrapper"><i class="bi bi-star service-icon"></i></div>
+          <h5>Premium Concierge</h5>
+          <p>Personalized assistance for all your automotive needs.</p>
+          <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#conciergeModal">Learn More</button>
+        </div>
+      </div>
     </div>
+  </div>
+</section>
 
-    <!-- Scripts -->
-    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="js/main.js"></script>
-    <script>
-        $(document).ready(function() {
-            updateWishlistCount();
-            initStatsCounter();
-            
-            // Service modal handling
-            $('[data-bs-target="#quoteModal"]').on('click', function() {
-                const service = $(this).data('service');
-                $('#quoteService').val(service);
-                $('#quoteModal .modal-title').text(`Get ${service} Quote`);
-            });
-            
-            // Quote form submission
-            $('#quoteForm').on('submit', function(e) {
-                e.preventDefault();
-                $('#quoteModal').modal('hide');
-                showToast('Quote request submitted successfully! We will contact you within 24 hours.', 'success');
-                this.reset();
-            });
-            
-            // Booking form submission
-            $('#bookingForm').on('submit', function(e) {
-                e.preventDefault();
-                $('#bookingModal').modal('hide');
-                showToast('Service booked successfully! We will confirm your appointment shortly.', 'success');
-                this.reset();
-            });
-            
-            // Initialize accordion
-            $('.accordion-button').on('click', function() {
-                $(this).toggleClass('active');
-            });
-            
-            // Service card animations
-            $('.service-card').hover(
-                function() {
-                    $(this).addClass('shadow-lg').css('transform', 'translateY(-5px)');
-                },
-                function() {
-                    $(this).removeClass('shadow-lg').css('transform', 'translateY(0)');
-                }
-            );
-        });
+<!-- Stats -->
+<section class="py-5 bg-dark text-white text-center">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-3"><h3 class="stat-number" data-target="5000">0</h3><p>Satisfied Clients</p></div>
+      <div class="col-md-3"><h3 class="stat-number" data-target="12000">0</h3><p>Services Completed</p></div>
+      <div class="col-md-3"><h3 class="stat-number" data-target="15">0</h3><p>Years Experience</p></div>
+      <div class="col-md-3"><h3 class="stat-number" data-target="98">0</h3><p>Client Satisfaction</p></div>
+    </div>
+  </div>
+</section>
 
-        function initStatsCounter() {
-            $('.stat-number').each(function() {
-                const $this = $(this);
-                const target = parseInt($this.data('target'));
-                const duration = 2000; // 2 seconds
-                const steps = 60;
-                const increment = target / steps;
-                let current = 0;
-                
-                const timer = setInterval(() => {
-                    current += increment;
-                    if (current >= target) {
-                        $this.text(target);
-                        clearInterval(timer);
-                    } else {
-                        $this.text(Math.round(current));
-                    }
-                }, duration / steps);
-            });
-        }
-    </script>
+<!-- FAQ -->
+<section class="py-5 bg-light">
+  <div class="container">
+    <h2 class="text-center mb-4">Frequently Asked Questions</h2>
+    <div class="accordion" id="faqAccordion">
+      <div class="accordion-item">
+        <h2 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">Documents for Financing?</button></h2>
+        <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion"><div class="accordion-body">ID, proof of income, residence, insurance info.</div></div>
+      </div>
+      <div class="accordion-item">
+        <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">Extended Warranties?</button></h2>
+        <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">Yes, customizable coverage beyond manufacturer warranty.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <style>
-        .service-icon-wrapper {
-            width: 80px;
-            height: 80px;
-            margin: 0 auto;
-            background: linear-gradient(135deg, var(--primary-color), #0a58ca);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        
-        .service-icon {
-            font-size: 2rem;
-            color: white;
-        }
-        
-        .service-card {
-            transition: all 0.3s ease;
-            border: none;
-            box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
-        }
-        
-        .service-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.175);
-        }
-        
-        .service-features ul {
-            list-style: none;
-            padding: 0;
-        }
-        
-        .service-features li {
-            padding: 0.25rem 0;
-            font-size: 0.9rem;
-        }
-        
-        .stat-item {
-            padding: 1.5rem;
-        }
-        
-        .stat-icon {
-            font-size: 2.5rem;
-            color: var(--primary-color);
-            margin-bottom: 1rem;
-        }
-        
-        .stat-number {
-            font-size: 2.5rem;
-            font-weight: 700;
-            margin-bottom: 0.5rem;
-        }
-        
-        .stat-label {
-            color: #ccc;
-            font-size: 0.9rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-        
-        .accordion-button {
-            font-weight: 500;
-            padding: 1.25rem;
-        }
-        
-        .accordion-button:not(.collapsed) {
-            background-color: var(--primary-color);
-            color: white;
-        }
-        
-        .accordion-body {
-            padding: 1.25rem;
-            background-color: #f8f9fa;
-        }
-        
-        @media (max-width: 768px) {
-            .service-cta {
-                flex-direction: column;
-                gap: 0.5rem;
-            }
-            
-            .service-cta .btn {
-                width: 100%;
-                margin: 0.25rem 0;
-            }
-            
-            .stat-item {
-                padding: 1rem;
-            }
-            
-            .stat-number {
-                font-size: 2rem;
-            }
-        }
-    </style>
+<!-- Footer -->
+<footer class="bg-dark text-light py-4 text-center">
+  <p>&copy; 2025 AutoElite Motors. Lets Drive in Style /p>
+</footer>
+
+<!-- Modals (short example, can duplicate for all services) -->
+<div class="modal fade" id="financingModal" tabindex="-1">
+  <div class="modal-dialog"><div class="modal-content">
+    <div class="modal-header"><h5 class="modal-title">Vehicle Financing</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+    <div class="modal-body">Flexible financing options with multiple plans. Contact us for details.</div>
+    <div class="modal-footer"><button class="btn btn-secondary" data-bs-dismiss="modal">Close</button></div>
+  </div></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Stats counter
+  document.querySelectorAll('.stat-number').forEach(el => {
+    let target = +el.getAttribute('data-target');
+    let count = 0;
+    let step = target/60;
+    let interval = setInterval(() => { count += step; el.textContent = Math.round(count); if(count>=target) clearInterval(interval); }, 30);
+  });
+</script>
 </body>
 </html>
